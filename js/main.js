@@ -27,4 +27,10 @@
 
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
+
+  document.querySelectorAll('.sidebar a[href*="gta-v-versions"], .hero-actions a[href*="gta-v-versions"]').forEach(function (a) {
+    var li = a.closest('li');
+    if (li) li.remove();
+    else a.remove();
+  });
 })();
