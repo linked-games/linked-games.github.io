@@ -8,29 +8,43 @@
   var category = 'Todos';
 
   function normalize(s) {
-    return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
 
   function apply() {
-    var q = normalize(input.value.trim());
+    var q = normalize(input ? input.value.trim() : '');
     var visible = 0;
+
     cards.forEach(function (card) {
       var matchCat = category === 'Todos' || card.dataset.cat === category;
-      var matchText = !q || normalize(card.dataset.name).indexOf(q) !== -1;
+      var label = card.dataset.name || (card.querySelector('h3') ? card.querySelector('h3').textContent : '');
+      var matchText = !q || normalize(label).indexOf(q) !== -1;
       var show = matchCat && matchText;
       card.hidden = !show;
       if (show) visible++;
     });
-    count.textContent = visible + (visible === 1 ? ' juego' : ' juegos');
-    empty.hidden = visible !== 0;
+
+    if (count) {
+      count.textContent = visible + (visible === 1 ? ' juego' : ' juegos');
+    }
+    if (empty) {
+      empty.hidden = visible !== 0;
+    }
   }
 
-  input.addEventListener('input', apply);
+  if (input) {
+    input.addEventListener('input', apply);
+  }
+
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {
-      category = chip.dataset.filter;
-      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+      category = chip.dataset.filter || 'Todos';
+      chips.forEach(function (c) {
+        c.setAttribute('aria-pressed', String(c === chip));
+      });
       apply();
     });
   });
+
+  apply();
 })();
