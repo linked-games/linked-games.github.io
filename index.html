@@ -11,6 +11,112 @@
     <meta property="og:type" content="website" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+        margin-top: 1.5rem;
+      }
+      .feature-card {
+        background: #14161b;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        padding: 1.5rem;
+      }
+      .feature-card.featured-amber {
+        border-color: #f59f00;
+      }
+      .feature-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: rgba(245, 159, 0, 0.14);
+        color: #f59f00;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+      }
+      .feature-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+      .feature-card h3 {
+        margin: 0 0 0.5rem;
+        font-size: 1.1rem;
+      }
+      .feature-card p {
+        margin: 0;
+        color: #a8b0bd;
+        line-height: 1.55;
+      }
+      .cta-banner {
+        margin-top: 1.75rem;
+        background: #17191f;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-left: 4px solid #f59f00;
+        border-radius: 14px;
+        padding: 1.5rem 1.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.25rem;
+      }
+      .cta-banner h3 {
+        margin: 0 0 0.25rem;
+        font-size: 1.25rem;
+      }
+      .cta-banner p {
+        margin: 0;
+        color: #a8b0bd;
+      }
+      .credits-card {
+        margin-top: 1.5rem;
+        background: #14161b;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 1.1rem 1.4rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .credits-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 999px;
+        background: #e67700;
+        color: #0a0b0e;
+        font-weight: 700;
+        font-size: 1.1rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .credits-card .eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #a8b0bd;
+        margin-bottom: 0.15rem;
+      }
+      .credits-card p {
+        margin: 0;
+      }
+      .credits-card strong {
+        color: #f59f00;
+      }
+      @media (max-width: 900px) {
+        .features-grid {
+          grid-template-columns: 1fr;
+        }
+        .cta-banner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -66,45 +172,16 @@
               <div class="eyebrow">Por qué Link Games</div>
               <h2 id="why-link-games">Todo lo que necesitas para jugar</h2>
             </div>
+
             <div class="features-grid">
-              <article class="feature-card">
+              <article class="feature-card featured-amber">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                  </svg>
+                </div>
                 <h3>Catálogo</h3>
-                <p>Una selección cuidada de shooters, carreras, estrategia, deportes y mucho más, reunida en un solo lugar y organizada por categorías.</p>
-              </article>
-              <article class="feature-card">
-                <h3>Acceso inmediato</h3>
-                <p>Cada juego se abre directamente en tu navegador. Sin registros obligatorios ni instalaciones: un clic y a jugar.</p>
-              </article>
-              <article class="feature-card">
-                <h3>Enlaces seguros</h3>
-                <p>Enlazamos a las webs oficiales o reconocidas de cada juego y te avisamos cuando una versión tiene anuncios o limitaciones.</p>
-              </article>
-            </div>
-
-            <div class="cta-banner">
-              <div>
-                <h3>¿Listo para la próxima partida?</h3>
-                <p>Explora el catálogo completo y encuentra tu nuevo juego favorito.</p>
-              </div>
-              <a class="btn btn-primary" href="juegos.html">Explorar catálogo →</a>
-            </div>
-
-            <div class="credits-card">
-              <span class="credits-avatar" aria-hidden="true">E</span>
-              <div>
-                <div class="eyebrow">Créditos</div>
-                <p>Dominio y creación de la web: <strong>Eric</strong></p>
-              </div>
-            </div>
-          </section>
-
-          <footer class="site-footer">
-            <span>© <span data-year>2026</span> Link Games · Linked Games</span>
-            <span>Dominio y creación de la web: <strong>Eric</strong></span>
-          </footer>
-        </main>
-      </div>
-    </div>
-    <script src="js/main.js" defer></script>
-  </body>
-</html>
+                <p>Una selección cuidada de shooters, carreras, estrategia, deportes y mucho más, reunida
