@@ -3,28 +3,72 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>GTA V Versiones — Link Games</title>
-    <meta name="description" content="Elige la versión de GTA V para navegador según la potencia de tu PC." />
+    <title>GTA VI — Versiones y partes | Link Games</title>
+    <meta name="description" content="Descarga GTA VI en 12 partes .zip desde Mega." />
     <meta name="theme-color" content="#0a0b0e" />
-    <meta property="og:title" content="GTA V Versiones — Link Games" />
-    <meta property="og:description" content="Elige la versión de GTA V para navegador según la potencia de tu PC." />
-    <meta property="og:type" content="website" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .parts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 0.9rem;
+        margin-top: 1.2rem;
+      }
+      .part-card {
+        background: #14161b;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+      .part-card strong {
+        font-size: 1rem;
+        color: #f4f6f8;
+      }
+      .part-card span {
+        font-size: 0.85rem;
+        color: #9aa2b1;
+      }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <div class="layout">
       <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
-        <a aria-label="Link Games, inicio" class="brand" href="./">
+        <a aria-label="Link Games, inicio" class="brand" href="index.html">
           <span class="brand-logo" aria-hidden="true">LG</span>
           <span class="brand-text"><strong>Link Games</strong><span>Linked Games</span></span>
         </a>
         <div class="nav-label">Menú</div>
         <nav>
           <ul class="nav">
-            <li><a href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></a></li>
-            <li><a href="juegos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13.5" r="1" fill="currentColor"/></svg><span>Juegos</span></a></li>
+            <li>
+              <a href="index.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+                <span>Inicio</span>
+              </a>
+            </li>
+            <li>
+              <a href="juegos.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13.5" r="1" fill="currentColor"/></svg>
+                <span>Juegos</span>
+              </a>
+            </li>
+            <li>
+              <a aria-current="page" href="descargas.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 21h16"/></svg>
+                <span>Descargas</span>
+              </a>
+            </li>
+            <li>
+              <a href="peliculas.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 12h20M2 8h5M2 16h5M17 8h5M17 16h5"/></svg>
+                <span>Películas</span>
+              </a>
+            </li>
           </ul>
         </nav>
         <div class="sidebar-footer">
@@ -35,53 +79,38 @@
 
       <div class="main">
         <header class="topbar">
-          <a aria-label="Link Games, inicio" class="brand" href="./">
+          <a aria-label="Link Games, inicio" class="brand" href="index.html">
             <span class="brand-logo" aria-hidden="true">LG</span>
             <span class="brand-text"><strong>Link Games</strong><span>Linked Games</span></span>
           </a>
-          <button class="menu-btn" type="button" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false" data-toggle-nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <button class="menu-btn" type="button" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false" data-toggle-nav>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
         </header>
 
         <main class="content" id="contenido">
-          <nav class="breadcrumb" aria-label="Ruta de navegación">
-            <a href="juegos.html">Juegos</a><span aria-hidden="true">/</span><span>GTA V Versiones</span>
-          </nav>
-
           <header class="page-header">
-            <div class="eyebrow">Grand Theft Auto V</div>
-            <h1>GTA V Versiones</h1>
-            <p>Elige la versión que mejor se adapte a la potencia de tu ordenador.</p>
+            <div class="eyebrow">GTA VI · Pack ZIP (12 partes)</div>
+            <h1>Versiones y descarga</h1>
+            <p>Guarda las 12 partes en la misma carpeta antes de extraer el <code>.zip</code>.</p>
+            <div style="margin-top:0.8rem">
+              <a class="btn btn-ghost" href="descargas.html">← Volver a Descargas</a>
+            </div>
           </header>
 
-          <div class="alert" role="note">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>
-            <p><strong>Aviso:</strong> la versión destinada a <strong>equipos de gama baja no dispone de modo multijugador</strong> e incluye publicidad.</p>
-          </div>
-
-          <section class="versions">
-            <article class="version recommended">
-              <span class="version-tag">Recomendado</span>
-              <h2>PC gama Media-Alta</h2>
-              <p>La experiencia más completa, pensada para ordenadores con buen rendimiento.</p>
-              <ul class="spec-list">
-                <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Mejor calidad gráfica</span></li>
-                <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Experiencia más fluida en equipos potentes</span></li>
-                <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Se juega desde el navegador</span></li>
-              </ul>
-              <a class="btn btn-primary btn-block" href="https://playgta5.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg> Jugar · Gama Media-Alta</a>
-            </article>
-
-            <article class="version">
-              <span class="version-tag low">Ligero</span>
-              <h2>PC gama Baja</h2>
-              <p>Versión sandbox ligera para ordenadores con menos recursos.</p>
-              <ul class="spec-list">
-                <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Funciona en equipos modestos</span></li>
-                <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>No incluye multijugador</span></li>
-                <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Contiene anuncios</span></li>
-              </ul>
-              <a class="btn btn-primary btn-block" href="http://v2.fiveplay.lol/game.html?mode=sandbox&amp;cfg=1" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg> Jugar · Gama Baja</a>
-            </article>
+          <section class="parts-grid" aria-label="Partes de descarga de GTA VI">
+            <article class="part-card"><strong>Parte 01</strong><span>Mega · .zip</span><a class="btn btn-primary btn-block" href="https://mega.nz/file/EU1ljbAa#Ewk8Bfnqq-P5sSEwCMdJQhd8IG_2EcXEAN4-mz8M5os" target="_blank" rel="noopener noreferrer">Descargar</a></article>
+            <article class="part-card"><strong>Parte 02</strong><span>Mega · .zip</span><a class="btn btn-primary btn-block" href="https://mega.nz/file/exYlFCJa#ooNJsPFopaxJ0UBM1ssLl0UCPzxD1eErDWLhg1jpMW4" target="_blank" rel="noopener noreferrer">Descargar</a></article>
+            <article class="part-card"><strong>Parte 03</strong><span>Mega · .zip</span><a class="btn btn-primary btn-block" href="https://mega.nz/file/mbIH3CjK#yVA5HnhbcbXeXhdmYJD8k95VlUb-tiahJ7pA5-_qEQU" target="_blank" rel="noopener noreferrer">Descargar</a></article>
+            <article class="part-card"><strong>Parte 04</strong><span>Mega · .zip</span><a class="btn btn-primary btn-block" href="https://mega.nz/file/IN01jZqA#LeZ4H6WcP6i4TBnlum_LevLwocLClei_8TQY2voCWf4" target="_blank" rel="noopener noreferrer">Descargar</a></article>
+            <article class="part-card"><strong>Parte 05</strong><span>Mega · .zip</span><a class="btn btn-primary btn-block" href="https://mega.nz/file/rogDnSxC#G73QBfI3ZwK8pDaD1Kr_RRSHr7ze3yosS1kNrmqB27A" target="_blank" rel="noopener noreferrer">Descargar</a></article>
+            <article class="part-card"><strong>Parte 06</strong><span>Mega · .zip</span><a class="btn btn-primary btn-block" href="https://mega.nz/file/i2QjTIQQ#AJdHAQ3waRxQaAKIIXKs8v33IBcWop0CyhoiJ9CINeo" target="_blank" rel="noopener noreferrer">Descargar</a></article>
+            <article class="part-card"><strong>Parte 07</strong><span>Mega · .zip</span><a class="btn btn-primary btn-block" href="https://mega.nz/file/IJRxySoC#Mfn8A86ga1p_lH9BsOA9uNi7bN7mScp96Io-otzQVqU" target="_blank" rel="noopener noreferrer">Descargar</a></article>
+            <article class="part-card"><strong>Parte 08</strong><span>Mega · .zip</span><a class="btn btn-primary btn-block" href="https://mega.nz/file/PGQVwJ7a#V9yYN3FDlNLZXvzeJpJgYfHCrOvNAhGNoCdESvycGEE" target="_blank" rel="noopener noreferrer">Descargar</a></article>
+            <article class="part-card"><strong>Parte 09</strong><span>Mega · .zip</span><a class="btn btn-primary btn-block" href="https://mega.nz/file/KLYVhaxD#XisJWfwLr0YuChMkPkeAHlNG8nsTH6mQnzqDjnel54w" target="_blank" rel="noopener noreferrer">Descargar</a></article>
+            <article class="part-card"><strong>Parte 10</strong><span>Mega · .zip</span><a class="btn btn-primary btn-block" href="https://mega.nz/file/q6YTBYoS#Zzam1TqU0imIQGQ1i513u5yPKcufVSZ9CLG-vvB-Z7k" target="_blank" rel="noopener noreferrer">Descargar</a></article>
+            <article class="part-card"><strong>Parte 11</strong><span>Mega · .zip</span><a class="btn btn-primary btn-block" href="https://mega.nz/file/G34nlboD#pTtoft8NmXf1l8AYXoG7_gTtT8aqn8PobtVWUrKOhxo" target="_blank" rel="noopener noreferrer">Descargar</a></article>
+            <article class="part-card"><strong>Parte 12</strong><span>Mega · .zip</span><a class="btn btn-primary btn-block" href="https://mega.nz/file/FAhX0TzK#hHVEIKAL5lTSfphxP68Urk9B3wf8DU9nSmeajNCiup0" target="_blank" rel="noopener noreferrer">Descargar</a></article>
           </section>
 
           <footer class="site-footer">
