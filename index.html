@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Link Games — Tus juegos favoritos, a un clic</title>
-    <meta name="description" content="Link Games (Linked Games) conecta a jugadores con los mejores juegos online para navegador. Sin descargas, a un clic." />
+    <meta name="description" content="Link Games (Linked Games) conecta a jugadores con los mejores juegos online para navegador, descargas y películas." />
     <meta name="theme-color" content="#0a0b0e" />
     <meta property="og:title" content="Link Games — Tus juegos favoritos, a un clic" />
-    <meta property="og:description" content="Link Games (Linked Games) conecta a jugadores con los mejores juegos online para navegador. Sin descargas, a un clic." />
+    <meta property="og:description" content="Link Games (Linked Games) conecta a jugadores con los mejores juegos online para navegador, descargas y películas." />
     <meta property="og:type" content="website" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/style.css" />
@@ -16,15 +16,16 @@
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <div class="layout">
       <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
-        <a aria-label="Link Games, inicio" class="brand" href="./">
+        <a aria-label="Link Games, inicio" class="brand" href="/">
           <span class="brand-logo" aria-hidden="true">LG</span>
           <span class="brand-text"><strong>Link Games</strong><span>Linked Games</span></span>
         </a>
         <div class="nav-label">Menú</div>
         <nav>
           <ul class="nav">
-            <li><a aria-current="page" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></a></li>
-            <li><a href="juegos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13.5" r="1" fill="currentColor"/></svg><span>Juegos</span></a></li>
+            <li><a aria-current="page" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></a></li>
+            <li><a href="/juegos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13.5" r="1" fill="currentColor"/></svg><span>Juegos</span></a></li>
+            <li><a href="/descargas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 21h16"/></svg><span>Descargas</span></a></li>
           </ul>
         </nav>
         <div class="sidebar-footer">
@@ -35,7 +36,7 @@
 
       <div class="main">
         <header class="topbar">
-          <a aria-label="Link Games, inicio" class="brand" href="./">
+          <a aria-label="Link Games, inicio" class="brand" href="/">
             <span class="brand-logo" aria-hidden="true">LG</span>
             <span class="brand-text"><strong>Link Games</strong><span>Linked Games</span></span>
           </a>
@@ -46,54 +47,48 @@
           <section class="hero">
             <div class="eyebrow">Link Games · Linked Games</div>
             <h1>Tus juegos favoritos, <span class="accent">a un clic</span></h1>
-            <p>Link Games conecta a jugadores con los mejores juegos de navegador. Sin descargas ni instalaciones: elige un juego, pulsa «Jugar» y empieza la partida al instante desde cualquier dispositivo.</p>
+            <p>Juegos en el navegador, descargas por partes y recomendaciones de películas en un solo lugar.</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="juegos.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg> Ver juegos</a>
+              <a class="btn btn-primary" href="/juegos">Ver juegos</a>
+              <a class="btn btn-ghost" href="/descargas">Descargar juegos</a>
+              <a class="btn btn-ghost" href="#peliculas">Películas</a>
             </div>
             <div class="stats">
-              <div class="stat"><strong>23</strong><span>juegos disponibles</span></div>
-              <div class="stat"><strong>0</strong><span>descargas necesarias</span></div>
-              <div class="stat"><strong>100%</strong><span>gratis en el navegador</span></div>
+              <div class="stat"><strong>24</strong><span>juegos disponibles</span></div>
+              <div class="stat"><strong>0</strong><span>instalaciones en web</span></div>
+              <div class="stat"><strong>100%</strong><span>acceso rápido</span></div>
             </div>
           </section>
 
-          <section class="section" aria-labelledby="por-que">
+          <section class="section" id="peliculas" aria-labelledby="titulo-peliculas">
             <div class="section-head">
-              <div class="eyebrow">Por qué Link Games</div>
-              <h2 id="por-que">Todo lo que necesitas para jugar</h2>
+              <div class="eyebrow">Cartelera &amp; enlaces</div>
+              <h2 id="titulo-peliculas">Películas</h2>
+              <p>Fichas rápidas con enlace externo (tráiler, ficha oficial o reproductor autorizado).</p>
             </div>
-            <div class="features">
-              <article class="feature">
-                <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-                <h3>Catálogo</h3>
-                <p>Una selección cuidada de shooters, carreras, estrategia, deportes y mucho más, reunida en un solo lugar y organizada por categorías.</p>
+            <div class="games-grid">
+              <article class="game-card">
+                <div class="game-cover" style="--c1: #1c7ed6; --c2: #0a2f5c">
+                  <img src="img/pelicula-1.jpg" alt="Título de película 1">
+                  <em class="game-badge">Ciencia ficción</em>
+                </div>
+                <div class="game-body">
+                  <h3>Película 1</h3>
+                  <p>Sinopsis corta de la película y año de estreno.</p>
+                  <a class="btn btn-primary btn-block" href="TU_ENLACE_PELICULA_1" target="_blank" rel="noopener noreferrer">Ver ficha / Tráiler</a>
+                </div>
               </article>
-              <article class="feature">
-                <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
-                <h3>Acceso inmediato</h3>
-                <p>Cada juego se abre directamente en tu navegador. Sin registros obligatorios ni instalaciones: un clic y a jugar.</p>
+              <article class="game-card">
+                <div class="game-cover" style="--c1: #ae3ec9; --c2: #4a1257">
+                  <img src="img/pelicula-2.jpg" alt="Título de película 2">
+                  <em class="game-badge">Acción</em>
+                </div>
+                <div class="game-body">
+                  <h3>Película 2</h3>
+                  <p>Sinopsis corta de la película y duración.</p>
+                  <a class="btn btn-primary btn-block" href="TU_ENLACE_PELICULA_2" target="_blank" rel="noopener noreferrer">Ver ficha / Tráiler</a>
+                </div>
               </article>
-              <article class="feature">
-                <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
-                <h3>Enlaces seguros</h3>
-                <p>Enlazamos a las webs oficiales o reconocidas de cada juego y te avisamos cuando una versión tiene anuncios o limitaciones.</p>
-              </article>
-            </div>
-          </section>
-
-          <section class="cta">
-            <div>
-              <h2>¿Listo para la próxima partida?</h2>
-              <p>Explora el catálogo completo y encuentra tu nuevo juego favorito.</p>
-            </div>
-            <a class="btn btn-primary" href="juegos.html">Explorar catálogo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </section>
-
-          <section class="credits" aria-label="Créditos">
-            <div class="credits-avatar" aria-hidden="true">E</div>
-            <div>
-              <small>Créditos</small>
-              <p>Dominio y creación de la web: <strong class="accent">Eric</strong></p>
             </div>
           </section>
 
