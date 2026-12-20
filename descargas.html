@@ -12,6 +12,16 @@
       .single-download {
         max-width: 460px;
       }
+      .game-cover {
+        background: linear-gradient(135deg, var(--c1, #f59f00), var(--c2, #4a1e00));
+      }
+      .game-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
     </style>
   </head>
   <body>
@@ -78,7 +88,7 @@
           <section class="games-grid single-download" aria-label="Juegos descargables">
             <article class="game-card">
               <div class="game-cover" style="--c1: #f59f00; --c2: #4a1e00">
-                <img src="img/gta-vi.jpg" alt="GTA VI">
+                <img src="img/vi.jpg" alt="GTA VI" onerror="this.style.display='none'">
                 <em class="game-badge featured">Destacado · 12 partes</em>
               </div>
               <div class="game-body">
