@@ -1,15 +1,13 @@
-// Ojos ámbar siguen el cursor + parpadeo aleatorio
+// Ojos ámbar siguen el cursor + parpadeo (todas las páginas)
 (function () {
-  var roots = document.querySelectorAll('.logo-live, .auth-hero-logo');
-  if (!roots.length) return;
-  var max = 1.25;
-
-  function pupils() {
-    return document.querySelectorAll('.eye-pupil');
+  function getRoots() {
+    return document.querySelectorAll('.logo-live, .auth-hero-logo, .lg-auth-badge.logo-live, .brand-logo.logo-live');
   }
 
+  var max = 1.25;
+
   function onMove(e) {
-    roots.forEach(function (wrap) {
+    getRoots().forEach(function (wrap) {
       wrap.querySelectorAll('.logo-eye').forEach(function (eye) {
         var lid = eye.querySelector('.eye-lid');
         var pupil = eye.querySelector('.eye-pupil');
@@ -36,18 +34,21 @@
 
   function scheduleBlink() {
     var eyes = document.querySelectorAll('.logo-eye');
-    if (!eyes.length) return;
-    // blink both eyes together
     eyes.forEach(blinkOnce);
-    var next = 1800 + Math.random() * 4200;
-    setTimeout(scheduleBlink, next);
+    setTimeout(scheduleBlink, 1800 + Math.random() * 4200);
   }
-  setTimeout(scheduleBlink, 1200 + Math.random() * 1500);
+  setTimeout(scheduleBlink, 1000);
 
-  document.querySelectorAll('.brand, .auth-hero-logo').forEach(function (el) {
-    var face = el.querySelector('.logo-face');
-    if (!face) return;
-    el.addEventListener('mouseenter', function () { face.classList.add('is-happy'); });
-    el.addEventListener('mouseleave', function () { face.classList.remove('is-happy'); });
-  });
+  function bindHover() {
+    document.querySelectorAll('.brand, .lg-auth-badge, .auth-hero-logo').forEach(function (el) {
+      if (el.dataset.logoHoverBound) return;
+      el.dataset.logoHoverBound = '1';
+      var face = el.querySelector('.logo-face');
+      if (!face) return;
+      el.addEventListener('mouseenter', function () { face.classList.add('is-happy'); });
+      el.addEventListener('mouseleave', function () { face.classList.remove('is-happy'); });
+    });
+  }
+  bindHover();
+  document.addEventListener('DOMContentLoaded', bindHover);
 })();
