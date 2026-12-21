@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Link Games — Tus juegos favoritos, a un clic</title>
     <meta name="description" content="Link Games (Linked Games) conecta a jugadores con los mejores juegos online para navegador, descargas y películas." />
+    <!-- Google Search Console: sustituye CONTENT por el código de verificación -->
+    <!-- <meta name="google-site-verification" content="TU_CODIGO_AQUI" /> -->
     <meta name="theme-color" content="#0a0b0e" />
     <meta property="og:title" content="Link Games — Tus juegos favoritos, a un clic" />
     <meta property="og:description" content="Link Games (Linked Games) conecta a jugadores con los mejores juegos online para navegador, descargas y películas." />
@@ -172,7 +174,7 @@
     <div class="layout">
       <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
         <a aria-label="Link Games, inicio" class="brand" href="index.html">
-          <span class="brand-logo" aria-hidden="true">LG</span>
+          <span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 40 40" width="28" height="28"><rect width="40" height="40" rx="10" fill="#f5a623"/><path d="M10 14c0-2 2-4 4-4h12c2 0 4 2 4 4v8c0 2-2 4-4 4H14c-2 0-4-2-4-4v-8z" fill="none" stroke="#111" stroke-width="2"/><circle cx="16" cy="20" r="2.2" fill="#111"/><circle cx="24" cy="20" r="2.2" fill="#111"/></svg></span>
           <span class="brand-text"><strong>Link Games</strong><span>Linked Games</span></span>
         </a>
         <div class="nav-label">Menú</div>
@@ -193,9 +195,16 @@
       <div class="main">
         <header class="topbar">
           <a aria-label="Link Games, inicio" class="brand" href="index.html">
-            <span class="brand-logo" aria-hidden="true">LG</span>
+            <span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 40 40" width="28" height="28"><rect width="40" height="40" rx="10" fill="#f5a623"/><path d="M10 14c0-2 2-4 4-4h12c2 0 4 2 4 4v8c0 2-2 4-4 4H14c-2 0-4-2-4-4v-8z" fill="none" stroke="#111" stroke-width="2"/><circle cx="16" cy="20" r="2.2" fill="#111"/><circle cx="24" cy="20" r="2.2" fill="#111"/></svg></span>
             <span class="brand-text"><strong>Link Games</strong><span>Linked Games</span></span>
           </a>
+          
+          <div class="topbar-actions">
+            <button type="button" class="icon-btn" data-theme-toggle aria-label="Cambiar tema claro u oscuro" title="Tema">🌓</button>
+            <button type="button" class="icon-btn" data-share-copy aria-label="Copiar enlace" title="Copiar enlace">🔗</button>
+            <a class="icon-btn" data-share-wa href="#" target="_blank" rel="noopener noreferrer" aria-label="Compartir por WhatsApp" title="WhatsApp">💬</a>
+          </div>
+
           <button class="menu-btn" type="button" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false" data-toggle-nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         </header>
 
@@ -255,6 +264,20 @@
               </article>
             </div>
 
+
+            <section class="home-strip" aria-labelledby="nuevos">
+              <div class="section-head"><div class="eyebrow">Novedades</div><h2 id="nuevos">Recién añadidos</h2></div>
+              <div class="strip-row" id="home-new"></div>
+            </section>
+            <section class="home-strip" aria-labelledby="jugados">
+              <div class="section-head"><div class="eyebrow">Tu actividad</div><h2 id="jugados">Más jugados</h2></div>
+              <div class="strip-row" id="home-played"></div>
+            </section>
+            <section class="home-strip" aria-labelledby="vistos">
+              <div class="section-head"><div class="eyebrow">Continuar</div><h2 id="vistos">Vistos recientemente</h2></div>
+              <div class="strip-row" id="home-recent"></div>
+            </section>
+
             <div class="lg-cta">
               <div>
                 <h3>¿Listo para la próxima partida?</h3>
@@ -274,7 +297,7 @@
 
           <footer class="site-footer">
             <span>© <span data-year>2026</span> Link Games · Linked Games</span>
-            <span>Dominio y creación de la web: <strong>Eric</strong></span>
+            <span>Dominio y creación de la web: <strong>Eric</strong> · <a href="privacidad.html">Privacidad</a></span>
           </footer>
         </main>
       </div>
