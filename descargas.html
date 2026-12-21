@@ -1,175 +1,277 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Descargas — Link Games</title>
-    <meta name="description" content="Descarga juegos por partes desde Mega u otros servidores externos." />
-    <meta name="theme-color" content="#0a0b0e" />
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="css/style.css" />
-    <style>
-      .single-download {
-        max-width: 460px;
-      }
-      .game-cover {
-        background: linear-gradient(135deg, var(--c1, #f59f00), var(--c2, #4a1e00));
-      }
-      .game-cover img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-        display: block;
-      }
-    </style>
-  </head>
-  <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
-        <button type="button" class="profile-fab" data-open-profile data-profile-btn aria-label="Perfil" title="Perfil"><img alt="" hidden /><span data-profile-fallback>👤</span></button>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Descargas — Link Games</title>
+  <meta name="description" content="Descarga juegos por partes. Acceso con cuenta." />
+  <meta name="theme-color" content="#0a0b0e" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .dl-page { max-width: 760px; }
+    .dl-card {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      background: linear-gradient(165deg, #1a1f2b 0%, #12151c 100%);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .dl-cover {
+      position: relative;
+      min-height: 240px;
+      background: linear-gradient(135deg, #f59f00, #4a1e00);
+    }
+    .dl-cover img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .dl-body {
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dl-body h2 {
+      margin: 0;
+      font-size: 1.6rem;
+      letter-spacing: -0.03em;
+    }
+    .dl-body p {
+      margin: 0;
+      color: var(--text-muted, #9a9fad);
+      line-height: 1.5;
+    }
+    .dl-tags {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin: 4px 0 8px;
+    }
+    .dl-tags span {
+      font-size: 0.75rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .dl-actions {
+      margin-top: auto;
+      display: flex; flex-wrap: wrap; gap: 10px;
+      padding-top: 8px;
+    }
+    .dl-actions .btn { min-width: 180px; justify-content: center; }
 
-    <div class="layout">
-      <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
-        <a aria-label="Link Games, inicio" class="brand" href="index.html">
+    .dl-lock {
+      max-width: 420px;
+      margin: 8px auto 0;
+      text-align: center;
+      padding: 36px 28px;
+      border-radius: 20px;
+      background: linear-gradient(165deg, #1a1f2b, #12151c);
+      border: 1px solid rgba(255,255,255,0.09);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+    }
+    .dl-lock-icon {
+      width: 56px; height: 56px;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      display: grid; place-items: center;
+      background: rgba(245,166,35,0.12);
+      color: var(--accent, #f5a623);
+      font-size: 1.5rem;
+    }
+    .dl-lock h2 { margin: 0 0 8px; font-size: 1.25rem; }
+    .dl-lock p { color: var(--text-muted, #9a9fad); margin: 0 0 20px; font-size: 0.95rem; }
+
+    body.dl-locked [data-dl-content] { display: none !important; }
+    body.dl-unlocked [data-dl-lock] { display: none !important; }
+
+    .dl-session {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px;
+      padding: 10px 14px; border-radius: 12px;
+      background: rgba(245,166,35,0.08);
+      border: 1px solid rgba(245,166,35,0.22);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      .dl-card { grid-template-columns: 1fr; }
+      .dl-cover { min-height: 180px; }
+      .dl-body { padding: 20px; }
+      .dl-actions .btn { width: 100%; min-width: 0; }
+    }
+  </style>
+</head>
+<body class="dl-locked">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <button type="button" class="profile-fab" data-open-profile data-profile-btn aria-label="Perfil" title="Perfil"><img alt="" hidden /><span data-profile-fallback>👤</span></button>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+      <a aria-label="Link Games, inicio" class="brand" href="index.html">
+        <span class="brand-logo" aria-hidden="true">LG</span>
+        <span class="brand-text"><strong>Link Games</strong><span>Linked Games</span></span>
+      </a>
+      <div class="nav-label">Menú</div>
+      <nav>
+        <ul class="nav">
+          <li><a href="index.html"><span>Inicio</span></a></li>
+          <li><a href="juegos.html"><span>Juegos</span></a></li>
+          <li><a aria-current="page" href="descargas.html"><span>Descargas</span></a></li>
+          <li><a href="peliculas.html"><span>Películas</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">Dominio y creación de la web: <strong>Eric</strong></div>
+    </aside>
+    <div class="backdrop" data-close-nav></div>
+    <div class="main">
+      <header class="topbar">
+        <a class="brand" href="index.html">
           <span class="brand-logo" aria-hidden="true">LG</span>
           <span class="brand-text"><strong>Link Games</strong><span>Linked Games</span></span>
         </a>
-        <div class="nav-label">Menú</div>
-        <nav>
-          <ul class="nav">
-            <li>
-              <a href="index.html">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-                <span>Inicio</span>
-              </a>
-            </li>
-            <li>
-              <a href="juegos.html">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13.5" r="1" fill="currentColor"/></svg>
-                <span>Juegos</span>
-              </a>
-            </li>
-            <li>
-              <a aria-current="page" href="descargas.html">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 21h16"/></svg>
-                <span>Descargas</span>
-              </a>
-            </li>
-            <li>
-              <a href="peliculas.html">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 12h20M2 8h5M2 16h5M17 8h5M17 16h5"/></svg>
-                <span>Películas</span>
-              </a>
-            </li>
-          </ul>
-        </nav>
-        <div class="sidebar-footer">
-          Dominio y creación de la web: <strong>Eric</strong>
-        </div>
-      </aside>
-      <div class="backdrop" data-close-nav></div>
-
-      <div class="main">
-        <header class="topbar">
-          <a aria-label="Link Games, inicio" class="brand" href="index.html">
-            <span class="brand-logo" aria-hidden="true">LG</span>
-            <span class="brand-text"><strong>Link Games</strong><span>Linked Games</span></span>
-          </a>
-                      <button type="button" class="profile-btn" data-open-profile data-profile-btn aria-label="Abrir perfil o iniciar sesión" title="Perfil">
-              <img alt="" hidden />
-              <span data-profile-fallback>👤</span>
-            </button>
-
-          <button class="menu-btn" type="button" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false" data-toggle-nav>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <div class="topbar-actions">
+          <button type="button" class="profile-btn" data-open-profile data-profile-btn aria-label="Perfil" title="Perfil">
+            <img alt="" hidden /><span data-profile-fallback>👤</span>
           </button>
+        </div>
+        <button class="menu-btn" type="button" aria-label="Abrir menú" data-toggle-nav>☰</button>
+      </header>
+
+      <main class="content dl-page" id="contenido">
+        <header class="page-header">
+          <div class="eyebrow">Mega · Multivolumen</div>
+          <h1>Descargar juegos</h1>
+          <p>Inicia sesión para ver los enlaces de descarga.</p>
         </header>
 
-        <main class="content" id="contenido">
-          <header class="page-header">
-            <div class="eyebrow">Mega · Multivolumen</div>
-            <h1>Descargar juegos</h1>
-            <p>Pulsa «Descargar» para abrir las partes y versiones disponibles.</p>
-          </header>
-
-          <section class="games-grid single-download" aria-label="Juegos descargables">
-            <article class="game-card">
-              <div class="game-cover" style="--c1: #f59f00; --c2: #4a1e00">
-                <img src="img/vi.jpg" alt="GTA VI" onerror="this.style.display='none'">
-              </div>
-              <div class="game-body">
-                <h3>GTA VI</h3>
-                <p>Archivo .zip dividido en 12 partes en Mega.</p>
-                <a class="btn btn-primary btn-block" href="gta-vi-versions.html">Descargar</a>
-              </div>
-            </article>
-          </section>
-
-          <footer class="site-footer">
-            <span>© <span data-year>2026</span> Link Games · Linked Games</span>
-            <span>Dominio y creación de la web: <strong>Eric</strong></span>
-          </footer>
-        </main>
-      </div>
-    </div>
-    <script src="js/main.js" defer></script>
-    <script src="js/auth-profile.js" defer></script>
-
-  
-    <div class="profile-panel" id="profile-panel" hidden>
-      <div class="profile-panel-backdrop" data-close-profile></div>
-      <div class="profile-panel-card" role="dialog" aria-modal="true" aria-labelledby="profile-title">
-        <button type="button" class="profile-close" data-close-profile aria-label="Cerrar">×</button>
-        <div id="profile-view-gate">
-          <h2 id="profile-title">Tu cuenta</h2>
-          <p class="profile-lead">Crea una cuenta o inicia sesión. La foto se guarda en este navegador.</p>
-          <div class="profile-tabs">
-            <button type="button" class="profile-tab is-active" id="tab-login">Entrar</button>
-            <button type="button" class="profile-tab" id="tab-register">Crear cuenta</button>
-          </div>
-          <form id="form-login" class="profile-form">
-            <label>Usuario<input id="login-user" type="text" autocomplete="username" required minlength="3" /></label>
-            <label>Contraseña<input id="login-pass" type="password" autocomplete="current-password" required minlength="4" /></label>
-            <p class="profile-error" id="err-login" role="alert"></p>
-            <button type="submit" class="btn btn-primary btn-block">Entrar</button>
-          </form>
-          <form id="form-register" class="profile-form" hidden>
-            <label>Usuario<input id="reg-user" type="text" autocomplete="username" required minlength="3" maxlength="20" placeholder="ej. eric_22" /></label>
-            <label>Contraseña<input id="reg-pass" type="password" autocomplete="new-password" required minlength="4" /></label>
-            <label>Repetir contraseña<input id="reg-pass2" type="password" autocomplete="new-password" required minlength="4" /></label>
-            <div class="avatar-pick">
-              <img id="reg-avatar-preview" alt="" hidden />
-              <label class="btn btn-ghost avatar-upload-btn">Elegir foto de perfil
-                <input id="reg-avatar" type="file" accept="image/*" hidden />
-              </label>
-              <span class="avatar-hint">Opcional · JPG/PNG · se redimensiona sola</span>
-            </div>
-            <p class="profile-error" id="err-register" role="alert"></p>
-            <button type="submit" class="btn btn-primary btn-block">Crear cuenta</button>
-          </form>
+        <div data-dl-lock class="dl-lock">
+          <div class="dl-lock-icon" aria-hidden="true">🔒</div>
+          <h2>Contenido privado</h2>
+          <p>Necesitas una cuenta para acceder a las descargas.</p>
+          <button type="button" class="btn btn-primary" data-open-profile>Iniciar sesión / Crear cuenta</button>
         </div>
-        <div id="profile-view-account" hidden>
-          <h2>Perfil</h2>
-          <div class="profile-header">
-            <div class="avatar-lg">
-              <img id="avatar-preview" alt="Tu foto" hidden />
-              <span class="avatar-lg-fallback">👤</span>
-            </div>
-            <div>
-              <strong id="profile-name">—</strong>
-              <p class="muted">Cuenta en este dispositivo</p>
-            </div>
+
+        <div data-dl-content>
+          <div class="dl-session">
+            <span>Sesión: <strong data-session-name>—</strong></span>
+            <button type="button" class="btn btn-ghost" data-logout style="padding:6px 12px;font-size:0.82rem">Cerrar sesión</button>
           </div>
-          <form id="form-profile" class="profile-form">
-            <label class="btn btn-ghost avatar-upload-btn">Cambiar foto
-              <input id="avatar-input" type="file" accept="image/*" hidden />
+          <article class="dl-card">
+            <div class="dl-cover">
+              <img src="img/vi.jpg" alt="GTA VI" onerror="this.style.display='none'" />
+            </div>
+            <div class="dl-body">
+              <h2>GTA VI</h2>
+              <p>Archivo .zip dividido en partes en Mega. Elige la versión según tu PC.</p>
+              <div class="dl-tags">
+                <span>Multivolumen</span>
+                <span>Mega</span>
+                <span>12 partes</span>
+              </div>
+              <div class="dl-actions">
+                <a class="btn btn-primary" href="gta-vi-versions.html">Ver partes y descargar</a>
+                <a class="btn btn-ghost" href="juegos.html">Volver al catálogo</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <footer class="site-footer">
+          <span>© <span data-year>2026</span> Link Games · Linked Games</span>
+          <span>Dominio y creación de la web: <strong>Eric</strong></span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Panel de cuenta (mismo en todas las páginas) -->
+  <div class="auth-modal" id="profile-panel" hidden>
+    <div class="auth-modal-bg" data-close-profile></div>
+    <div class="auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+      <button type="button" class="auth-close" data-close-profile aria-label="Cerrar">×</button>
+
+      <div id="profile-view-gate">
+        <div class="auth-brand">
+          <span class="brand-logo" aria-hidden="true">LG</span>
+          <div>
+            <strong>Link Games</strong>
+            <span>Tu cuenta</span>
+          </div>
+        </div>
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab is-active" id="tab-login" role="tab">Entrar</button>
+          <button type="button" class="auth-tab" id="tab-register" role="tab">Crear cuenta</button>
+        </div>
+
+        <form id="form-login" class="auth-form">
+          <label class="auth-field">
+            <span>Email</span>
+            <input id="login-user" type="email" autocomplete="username" required placeholder="tu@email.com" />
+          </label>
+          <label class="auth-field">
+            <span>Contraseña</span>
+            <input id="login-pass" type="password" autocomplete="current-password" required minlength="6" placeholder="••••••••" />
+          </label>
+          <p class="auth-error" id="err-login" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-block auth-submit">Entrar</button>
+        </form>
+
+        <form id="form-register" class="auth-form" hidden>
+          <label class="auth-field">
+            <span>Nombre visible</span>
+            <input id="reg-name" type="text" maxlength="24" placeholder="Cómo te verán" />
+          </label>
+          <label class="auth-field">
+            <span>Email</span>
+            <input id="reg-user" type="email" autocomplete="username" required placeholder="tu@email.com" />
+          </label>
+          <label class="auth-field">
+            <span>Contraseña</span>
+            <input id="reg-pass" type="password" autocomplete="new-password" required minlength="6" placeholder="Mínimo 6 caracteres" />
+          </label>
+          <label class="auth-field">
+            <span>Repetir contraseña</span>
+            <input id="reg-pass2" type="password" autocomplete="new-password" required minlength="6" />
+          </label>
+          <div class="auth-avatar-row">
+            <img id="reg-avatar-preview" alt="" hidden />
+            <label class="auth-avatar-btn">
+              Subir foto (opcional)
+              <input id="reg-avatar" type="file" accept="image/*" hidden />
             </label>
-            <p class="profile-error" id="err-profile" role="alert"></p>
-          </form>
-          <button type="button" class="btn btn-ghost btn-block" id="btn-logout">Cerrar sesión</button>
+          </div>
+          <p class="auth-error" id="err-register" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-block auth-submit">Crear cuenta</button>
+        </form>
+        <p class="auth-footnote" id="auth-mode-note">Funciona en todos tus dispositivos cuando Firebase esté configurado.</p>
+      </div>
+
+      <div id="profile-view-account" hidden>
+        <div class="auth-profile-head">
+          <div class="auth-avatar-lg">
+            <img id="avatar-preview" alt="" hidden />
+            <span class="auth-avatar-fallback">👤</span>
+          </div>
+          <div>
+            <strong id="profile-name">—</strong>
+            <p class="muted" id="profile-email"></p>
+          </div>
         </div>
+        <label class="auth-avatar-btn btn-block-label">
+          Cambiar foto
+          <input id="avatar-input" type="file" accept="image/*" hidden />
+        </label>
+        <p class="auth-error" id="err-profile" role="alert"></p>
+        <button type="button" class="btn btn-ghost btn-block" id="btn-logout">Cerrar sesión</button>
       </div>
     </div>
+  </div>
 
+  <script src="js/main.js" defer></script>
+  <script src="js/firebase-config.js" defer></script>
+  <script type="module" src="js/auth-profile.js"></script>
 </body>
 </html>
