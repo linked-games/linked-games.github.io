@@ -51,6 +51,9 @@
     if (i === -1) list.push(id); else list.splice(i, 1);
     writeJSON(KEY_FAVS, list);
     updateFavButtons();
+    btn.classList.remove('fav-pop');
+    void btn.offsetWidth;
+    btn.classList.add('fav-pop');
     apply();
   });
 
