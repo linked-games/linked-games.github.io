@@ -33,4 +33,17 @@
     if (li) li.remove();
     else a.remove();
   });
+
+  var gamesCount = document.getElementById('games-count');
+  if (gamesCount) {
+    fetch('juegos.html', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (html) {
+        if (!html) return;
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var total = doc.querySelectorAll('.game-card').length;
+        if (total > 0) gamesCount.textContent = String(total);
+      })
+      .catch(function () {});
+  }
 })();
