@@ -68,7 +68,7 @@
           <div class="topbar-actions">
             <button type="button" class="profile-btn" data-open-profile data-profile-btn aria-label="Perfil" title="Perfil"><img alt="" hidden /><span data-profile-fallback aria-hidden="true"></span></button>
 
-            <button type="button" class="icon-btn" data-theme-toggle aria-label="Cambiar tema claro u oscuro" title="Tema">🌓</button>
+            <button type="button" class="icon-btn" data-theme-toggle aria-label="Cambiar tono de color" title="Cambiar tono">🌓</button>
             <button type="button" class="icon-btn" data-open-share aria-label="Compartir" title="Compartir">↗</button>
           </div>
 
@@ -675,93 +675,92 @@
       </div>
     </div>
 
-  
-    
-    
-
     <div class="auth-modal" id="profile-panel" hidden>
       <div class="auth-modal-bg" data-close-profile></div>
       <div class="auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="profile-title">
         <button type="button" class="auth-close" data-close-profile aria-label="Cerrar">×</button>
 
         <div id="profile-view-gate">
-          <div class="auth-hero">
-            <div class="auth-hero-logo logo-live" aria-hidden="true"><svg class="logo-face" viewBox="0 0 40 40" width="48" height="48" aria-hidden="true">
-  <rect class="logo-body" width="40" height="40" rx="10" fill="#f5a623"/>
-  <path class="logo-pad" d="M10 14c0-2 2-4 4-4h12c2 0 4 2 4 4v8c0 2-2 4-4 4H14c-2 0-4-2-4-4v-8z" fill="none" stroke="#1a1208" stroke-width="2"/>
-  <g class="logo-eye" data-eye="left">
-    <ellipse class="eye-lid" cx="16" cy="19.5" rx="3.4" ry="3.1" fill="#ffd56a"/>
-    <circle class="eye-pupil" cx="16" cy="19.5" r="1.35" fill="#1a1208"/>
-  </g>
-  <g class="logo-eye" data-eye="right">
-    <ellipse class="eye-lid" cx="24" cy="19.5" rx="3.4" ry="3.1" fill="#ffd56a"/>
-    <circle class="eye-pupil" cx="24" cy="19.5" r="1.35" fill="#1a1208"/>
-  </g>
-  <path class="logo-smile" d="M15 24.2c1.3 1.3 3.4 1.3 4.7 0" fill="none" stroke="#1a1208" stroke-width="1.35" stroke-linecap="round" opacity="0"/>
-</svg></div>
-            <h2 id="profile-title">Bienvenido</h2>
-            <p class="auth-sub">Entra o crea tu cuenta para guardar favoritos y foto de perfil en este dispositivo.</p>
-          </div>
+          <div class="lg-auth">
+            <div class="lg-auth-glow" aria-hidden="true"></div>
+            <div class="lg-auth-badge logo-live" aria-hidden="true">
+              <svg class="logo-face" viewBox="0 0 40 40" width="44" height="44">
+                <rect class="logo-body" width="40" height="40" rx="10" fill="#f5a623"/>
+                <path d="M10 14c0-2 2-4 4-4h12c2 0 4 2 4 4v8c0 2-2 4-4 4H14c-2 0-4-2-4-4v-8z" fill="none" stroke="#1a1208" stroke-width="2"/>
+                <g class="logo-eye" data-eye="left">
+                  <ellipse class="eye-lid" cx="16" cy="19.5" rx="3.4" ry="3.1" fill="#ffd56a"/>
+                  <circle class="eye-pupil" cx="16" cy="19.5" r="1.35" fill="#1a1208"/>
+                </g>
+                <g class="logo-eye" data-eye="right">
+                  <ellipse class="eye-lid" cx="24" cy="19.5" rx="3.4" ry="3.1" fill="#ffd56a"/>
+                  <circle class="eye-pupil" cx="24" cy="19.5" r="1.35" fill="#1a1208"/>
+                </g>
+              </svg>
+            </div>
+            <h2 id="profile-title" class="lg-auth-title">Link Games</h2>
+            <p class="lg-auth-desc">Tu cuenta en este dispositivo</p>
 
-          <div class="auth-tabs">
-            <button type="button" class="auth-tab is-active" id="tab-login">Entrar</button>
-            <button type="button" class="auth-tab" id="tab-register">Crear cuenta</button>
-          </div>
+            <div class="lg-auth-switch" role="tablist">
+              <button type="button" class="lg-auth-switch-btn is-active" id="tab-login">Entrar</button>
+              <button type="button" class="lg-auth-switch-btn" id="tab-register">Registrarse</button>
+            </div>
 
-          <form id="form-login" class="auth-form" autocomplete="on">
-            <div class="auth-field">
-              <label for="login-user">Usuario</label>
-              <input id="login-user" type="text" autocomplete="username" required minlength="3" placeholder="Tu usuario" />
-            </div>
-            <div class="auth-field">
-              <label for="login-pass">Contraseña</label>
-              <input id="login-pass" type="password" autocomplete="current-password" required minlength="4" placeholder="••••••••" />
-            </div>
-            <p class="auth-error" id="err-login" role="alert"></p>
-            <button type="submit" class="btn btn-primary btn-block auth-submit">Entrar</button>
-          </form>
-
-          <form id="form-register" class="auth-form" hidden autocomplete="on">
-            <div class="auth-field">
-              <label for="reg-user">Usuario</label>
-              <input id="reg-user" type="text" autocomplete="username" required minlength="3" maxlength="20" placeholder="ej. eric_22" />
-            </div>
-            <div class="auth-field">
-              <label for="reg-pass">Contraseña</label>
-              <input id="reg-pass" type="password" autocomplete="new-password" required minlength="4" placeholder="Mínimo 4 caracteres" />
-            </div>
-            <div class="auth-field">
-              <label for="reg-pass2">Repetir contraseña</label>
-              <input id="reg-pass2" type="password" autocomplete="new-password" required minlength="4" />
-            </div>
-            <div class="auth-photo">
-              <div class="auth-photo-preview">
-                <img id="reg-avatar-preview" alt="" hidden />
-                <span class="auth-photo-placeholder">+</span>
+            <form id="form-login" class="lg-auth-form">
+              <div class="lg-input">
+                <input id="login-user" type="text" autocomplete="username" required minlength="3" placeholder=" " />
+                <label for="login-user">Usuario</label>
               </div>
-              <label class="auth-photo-btn">Añadir foto de perfil
-                <input id="reg-avatar" type="file" accept="image/*" hidden />
-              </label>
-            </div>
-            <p class="auth-error" id="err-register" role="alert"></p>
-            <button type="submit" class="btn btn-primary btn-block auth-submit">Crear cuenta</button>
-          </form>
+              <div class="lg-input">
+                <input id="login-pass" type="password" autocomplete="current-password" required minlength="4" placeholder=" " />
+                <label for="login-pass">Contraseña</label>
+              </div>
+              <p class="auth-error" id="err-login" role="alert"></p>
+              <button type="submit" class="lg-auth-cta">Continuar</button>
+            </form>
+
+            <form id="form-register" class="lg-auth-form" hidden>
+              <div class="lg-input">
+                <input id="reg-user" type="text" autocomplete="username" required minlength="3" maxlength="20" placeholder=" " />
+                <label for="reg-user">Usuario</label>
+              </div>
+              <div class="lg-input">
+                <input id="reg-pass" type="password" autocomplete="new-password" required minlength="4" placeholder=" " />
+                <label for="reg-pass">Contraseña</label>
+              </div>
+              <div class="lg-input">
+                <input id="reg-pass2" type="password" autocomplete="new-password" required minlength="4" placeholder=" " />
+                <label for="reg-pass2">Repetir contraseña</label>
+              </div>
+              <div class="lg-photo">
+                <label class="lg-photo-pick">
+                  <img id="reg-avatar-preview" alt="" hidden />
+                  <span class="lg-photo-plus">📷</span>
+                  <span class="lg-photo-text">Foto (opcional)</span>
+                  <input id="reg-avatar" type="file" accept="image/*" hidden />
+                </label>
+              </div>
+              <p class="auth-error" id="err-register" role="alert"></p>
+              <button type="submit" class="lg-auth-cta">Crear cuenta</button>
+            </form>
+          </div>
         </div>
 
         <div id="profile-view-account" hidden>
-          <div class="auth-hero auth-hero-sm">
-            <div class="auth-photo-preview auth-photo-lg">
+          <div class="lg-auth">
+            <div class="lg-auth-glow" aria-hidden="true"></div>
+            <div class="lg-photo-big">
               <img id="avatar-preview" alt="" hidden />
-              <span class="auth-photo-placeholder" id="profile-initial">?</span>
+              <span id="profile-initial">?</span>
             </div>
-            <h2 id="profile-name">—</h2>
-            <p class="auth-sub">Tu perfil en este dispositivo</p>
+            <h2 class="lg-auth-title" id="profile-name">—</h2>
+            <p class="lg-auth-desc">Sesión activa</p>
+            <label class="lg-photo-pick lg-photo-pick-wide">
+              Cambiar foto
+              <input id="avatar-input" type="file" accept="image/*" hidden />
+            </label>
+            <p class="auth-error" id="err-profile" role="alert"></p>
+            <button type="button" class="lg-auth-cta lg-auth-cta-ghost" id="btn-logout">Cerrar sesión</button>
           </div>
-          <label class="auth-photo-btn auth-photo-btn-full">Cambiar foto
-            <input id="avatar-input" type="file" accept="image/*" hidden />
-          </label>
-          <p class="auth-error" id="err-profile" role="alert"></p>
-          <button type="button" class="btn btn-ghost btn-block" id="btn-logout">Cerrar sesión</button>
         </div>
       </div>
     </div>
