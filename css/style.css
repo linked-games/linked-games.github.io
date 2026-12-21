@@ -3074,9 +3074,10 @@ select,
 [data-sort],
 select[name="sort"],
 .filters select,
-.toolbar .sort select {
+.toolbar .sort select,
+select.sort-select {
   color: #e8eaef !important;
-  background-color: #1a1c22 !important;
+  background-color: #14161b !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   border-radius: 999px !important;
   padding: 0.5rem 2rem 0.5rem 0.9rem !important;
@@ -3089,7 +3090,7 @@ select[name="sort"],
 select option,
 .toolbar select option {
   color: #e8eaef !important;
-  background-color: #1a1c22 !important;
+  background-color: #14161b !important;
 }
 select:focus {
   outline: none;
@@ -3097,29 +3098,28 @@ select:focus {
   box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.12);
 }
 
-/* —— Fondo menos negro: carbón cálido (estilo menú activo) —— */
+/* —— Colores originales (inicio del proyecto) —— */
 :root {
-  --bg: #12110f;
-  --bg-elev: #1a1814;
-  --bg-card: #1e1c18;
-  --sidebar: #100f0d;
-  --text: #f0ebe3;
-  --text-muted: #a39e94;
-  --border: rgba(255, 220, 170, 0.1);
+  --bg: #0a0b0e;
+  --bg-elev: #12141a;
+  --bg-card: #14161b;
+  --sidebar: #0c0d11;
+  --text: #f4f6f8;
+  --text-muted: #9aa2b1;
+  --border: rgba(255, 255, 255, 0.08);
   --accent: #f5a623;
   --accent-soft: rgba(245, 166, 35, 0.14);
 }
 
 html, body {
   background:
-    radial-gradient(1100px 600px at 90% -20%, rgba(245, 166, 35, 0.09), transparent 55%),
-    radial-gradient(800px 500px at -10% 80%, rgba(80, 50, 20, 0.18), transparent 50%),
-    var(--bg, #12110f) !important;
-  color: var(--text, #f0ebe3);
+    radial-gradient(1000px 520px at 90% -15%, rgba(245, 166, 35, 0.07), transparent 50%),
+    var(--bg, #0a0b0e) !important;
+  color: var(--text, #f4f6f8);
 }
 
 .sidebar {
-  background: var(--sidebar, #100f0d) !important;
+  background: var(--sidebar, #0c0d11) !important;
   border-color: var(--border) !important;
 }
 
@@ -3131,7 +3131,7 @@ html, body {
 .part-card,
 .dl-card,
 .dl-lock {
-  background: var(--bg-card, #1e1c18) !important;
+  background: var(--bg-card, #14161b) !important;
   border-color: var(--border) !important;
 }
 
@@ -3139,15 +3139,14 @@ html, body {
   background: transparent !important;
 }
 
-/* Chips / filtros coherentes con el tono cálido */
 .chip,
 .toolbar .chip,
 button.chip,
 .tag-row .tag,
 span.tag {
-  background: rgba(255, 220, 170, 0.06) !important;
-  border-color: rgba(255, 220, 170, 0.12) !important;
-  color: #c9c0b0 !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #b8bfce !important;
 }
 .chip[aria-pressed="true"],
 button.chip[aria-pressed="true"] {
@@ -3156,7 +3155,7 @@ button.chip[aria-pressed="true"] {
   color: #ffd56a !important;
 }
 
-/* Modo diurno: azul oscuro (sin blanco) se mantiene */
+/* Modo alternativo: azul oscuro (sin blanco) */
 body[data-theme="light"] {
   --bg: #0c1220;
   --bg-elev: #121a2b;
@@ -3173,7 +3172,6 @@ body[data-theme="light"] select,
 body[data-theme="light"] .toolbar select {
   background-color: #152036 !important;
   color: #e8eef8 !important;
-  border-color: rgba(120, 160, 220, 0.2) !important;
 }
 body[data-theme="light"] select option {
   background-color: #152036 !important;
