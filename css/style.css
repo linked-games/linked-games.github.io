@@ -2853,3 +2853,202 @@ body[data-theme="light"] .btn-primary {
 .sidebar .brand-text span {
   font-size: 0.78rem;
 }
+
+
+/* —— Etiquetas de juego (tags) más redondas —— */
+.game-tags,
+.game-meta,
+.dl-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.game-tags span,
+.game-meta span,
+.dl-tags span,
+.game-card .tag,
+.tag-chip,
+[data-tags] + .game-body .chip,
+.game-body .pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  font-size: 0.72rem !important;
+  font-weight: 600;
+  line-height: 1.2;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #b8bfce !important;
+}
+
+/* —— Modo diurno = azul oscuro (nada de blanco) —— */
+body[data-theme="light"],
+html[data-theme="light"] body,
+body.theme-light {
+  --bg: #0c1220;
+  --bg-elev: #121a2b;
+  --bg-card: #152036;
+  --sidebar: #0a101c;
+  --text: #e8eef8;
+  --text-muted: #8fa0bc;
+  --border: rgba(120, 160, 220, 0.14);
+  --accent: #5b9cff;
+  --accent-hover: #7eb0ff;
+  --accent-soft: rgba(91, 156, 255, 0.16);
+  background:
+    radial-gradient(1000px 520px at 85% -15%, rgba(70, 120, 220, 0.22), transparent 55%),
+    radial-gradient(700px 400px at 0% 100%, rgba(40, 80, 160, 0.12), transparent 50%),
+    var(--bg) !important;
+  color: var(--text) !important;
+}
+body[data-theme="light"] .sidebar,
+body.theme-light .sidebar {
+  background: var(--sidebar) !important;
+  border-color: var(--border) !important;
+}
+body[data-theme="light"] .hero,
+body[data-theme="light"] .game-card,
+body[data-theme="light"] .feature,
+body[data-theme="light"] .toolbar,
+body[data-theme="light"] .home-strip,
+body[data-theme="light"] .auth-modal-card,
+body[data-theme="light"] .lg-auth {
+  background: var(--bg-card) !important;
+  border-color: var(--border) !important;
+}
+body[data-theme="light"] .btn-primary,
+body[data-theme="light"] .lg-auth-cta,
+body[data-theme="light"] .lg-auth-switch-btn.is-active,
+body[data-theme="light"] .chip[aria-pressed="true"] {
+  background: linear-gradient(180deg, #7eb0ff, #5b9cff) !important;
+  color: #0a101c !important;
+  box-shadow: 0 8px 24px rgba(91, 156, 255, 0.3) !important;
+}
+body[data-theme="light"] .brand-logo .logo-body,
+body[data-theme="light"] .logo-face .logo-body {
+  fill: #5b9cff;
+}
+body[data-theme="light"] .logo-face .eye-lid {
+  fill: #a8c9ff;
+}
+body[data-theme="light"] a,
+body[data-theme="light"] .accent {
+  color: #7eb0ff;
+}
+
+/* —— Login v5: más claro y legible —— */
+.lg-auth {
+  text-align: center;
+}
+.lg-auth-switch {
+  margin-bottom: 20px;
+}
+.lg-auth-switch-btn {
+  font-size: 0.92rem !important;
+  padding: 12px 14px !important;
+}
+.lg-auth-cta {
+  margin-top: 10px !important;
+  min-height: 50px;
+  font-size: 1.02rem !important;
+}
+.lg-auth-hint {
+  margin: 14px 0 0;
+  font-size: 0.78rem;
+  color: #8b92a5;
+  line-height: 1.4;
+}
+.lg-auth-form .lg-auth-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+#tab-login.is-active::after,
+#tab-register.is-active::after {
+  content: none;
+}
+/* Labels más visibles encima del campo si preferimos no depender solo del float */
+.lg-input {
+  margin-bottom: 16px;
+}
+.lg-input input {
+  padding: 16px 14px !important;
+  font-size: 1rem !important;
+  border-radius: 16px !important;
+}
+.lg-input label {
+  /* floating stays */
+}
+/* Botón secundario de cambio de modo más claro en el switch */
+.lg-auth-switch-btn:not(.is-active):hover {
+  color: #e8eaef;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+
+/* —— Chips / filtros (Multijugador, PC, etc.): pastilla, no cuadrados —— */
+.chip,
+.toolbar .chip,
+.filters .chip,
+button.chip,
+[data-filter],
+.toolbar button[aria-pressed],
+.filter-chip {
+  border-radius: 999px !important;
+  padding: 0.45rem 0.9rem !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #b8bfce !important;
+  line-height: 1.2 !important;
+  min-height: 0 !important;
+  box-shadow: none !important;
+}
+.chip[aria-pressed="true"],
+.toolbar .chip[aria-pressed="true"],
+button.chip[aria-pressed="true"],
+[data-filter][aria-pressed="true"] {
+  background: rgba(245, 166, 35, 0.18) !important;
+  border-color: rgba(245, 166, 35, 0.45) !important;
+  color: #ffd56a !important;
+}
+body[data-theme="light"] .chip[aria-pressed="true"],
+body[data-theme="light"] button.chip[aria-pressed="true"] {
+  background: rgba(91, 156, 255, 0.2) !important;
+  border-color: rgba(91, 156, 255, 0.5) !important;
+  color: #a8c9ff !important;
+}
+
+/* Badges sobre portada del juego */
+.game-badge,
+em.game-badge {
+  border-radius: 999px !important;
+  padding: 0.28rem 0.65rem !important;
+  font-style: normal !important;
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+}
+
+/* Tags en tarjetas de juego (Multijugador, PC, …) */
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+.tag-row .tag,
+span.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  font-size: 0.7rem !important;
+  font-weight: 600 !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #aeb6c7 !important;
+  line-height: 1.25 !important;
+}
