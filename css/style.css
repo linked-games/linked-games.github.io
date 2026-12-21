@@ -1813,3 +1813,142 @@ body.sheet-open { overflow: hidden; }
 @media (max-width: 860px) {
   .profile-fab { display: none; }
 }
+
+/* —— Strips compactos portada —— */
+.home-strip,
+#home-new,
+#home-played,
+#home-recent {
+  /* contenedores en index */
+}
+
+/* Secciones de actividad en inicio: más bajas y densas */
+.home-strip,
+section.home-strip,
+#recent-history.home-strip {
+  margin: 0 0 14px !important;
+  padding: 10px 12px 12px !important;
+  border-radius: 14px !important;
+}
+
+.home-strip .section-head,
+.home-strip .eyebrow {
+  margin-bottom: 2px !important;
+}
+
+.home-strip .section-head h2,
+.home-strip h2 {
+  font-size: 1.05rem !important;
+  margin: 0 0 8px !important;
+  letter-spacing: -0.02em;
+}
+
+.home-strip .eyebrow {
+  font-size: 0.68rem !important;
+  margin-bottom: 4px !important;
+}
+
+/* Fila horizontal más pequeña */
+.home-strip .strip-row,
+#home-new,
+#home-played,
+#home-recent,
+.home-strip #recent-list {
+  display: flex !important;
+  gap: 8px !important;
+  overflow-x: auto;
+  padding-bottom: 2px !important;
+  scroll-snap-type: x mandatory;
+}
+
+.home-strip .mini-card,
+#home-new .mini-card,
+#home-played .mini-card,
+#home-recent .mini-card,
+#recent-list .mini-card {
+  flex: 0 0 96px !important;
+  width: 96px !important;
+  border-radius: 10px !important;
+  scroll-snap-align: start;
+}
+
+.home-strip .mini-cover,
+#home-new .mini-cover,
+#home-played .mini-cover,
+#home-recent .mini-cover,
+#recent-list .mini-cover {
+  aspect-ratio: 1 / 1 !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+.home-strip .mini-card span,
+#home-new .mini-card span,
+#home-played .mini-card span,
+#home-recent .mini-card span,
+#recent-list .mini-card span {
+  font-size: 0.68rem !important;
+  padding: 0.3rem 0.35rem 0.4rem !important;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal !important;
+}
+
+/* Si el index usa clases distintas en esas 3 secciones */
+.section:has(#home-new),
+.section:has(#home-played),
+.section:has(#home-recent) {
+  margin-bottom: 14px !important;
+}
+
+.section:has(#home-new) h2,
+.section:has(#home-played) h2,
+.section:has(#home-recent) h2 {
+  font-size: 1.05rem !important;
+  margin-bottom: 8px !important;
+}
+
+@media (max-width: 600px) {
+  .home-strip .mini-card,
+  #home-new .mini-card,
+  #home-played .mini-card,
+  #home-recent .mini-card,
+  #recent-list .mini-card {
+    flex-basis: 84px !important;
+    width: 84px !important;
+  }
+}
+
+/* Refuerzo: filas de la portada (Recién / Más jugados / Vistos) */
+section.home-strip {
+  margin-bottom: 12px !important;
+  padding: 10px 12px 10px !important;
+}
+section.home-strip .section-head {
+  margin-bottom: 6px !important;
+}
+section.home-strip .section-head h2 {
+  font-size: 1.02rem !important;
+  margin: 0 !important;
+}
+section.home-strip .eyebrow {
+  margin-bottom: 2px !important;
+  font-size: 0.65rem !important;
+}
+section.home-strip .strip-row {
+  gap: 8px !important;
+}
+section.home-strip .mini-card {
+  flex: 0 0 92px !important;
+  max-width: 92px;
+}
+section.home-strip .mini-cover {
+  aspect-ratio: 1 / 1 !important;
+}
+section.home-strip .mini-card span {
+  font-size: 0.66rem !important;
+  padding: 4px 5px 6px !important;
+}
