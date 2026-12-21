@@ -3052,3 +3052,16 @@ span.tag {
   color: #aeb6c7 !important;
   line-height: 1.25 !important;
 }
+
+/* Forzar un solo monigote en todas las páginas */
+@media (min-width: 861px) {
+  .topbar .brand,
+  .topbar a.brand {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+  }
+}
