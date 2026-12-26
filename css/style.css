@@ -3231,19 +3231,26 @@ body[data-theme="light"] select option {
 }
 
 
-/* Aviso bloqueador de anuncios */
-.ads-notice {
-  margin: 0 0 1rem;
-  padding: 0.85rem 1rem;
+
+
+
+/* Aviso rojo (como GTA versiones) */
+.notice,
+.notice-ads {
+  margin: 0 0 1.1rem;
+  padding: 0.9rem 1.1rem;
   border-radius: 14px;
-  border: 1px solid rgba(245, 166, 35, 0.28);
-  background: rgba(245, 166, 35, 0.08);
-  color: #d7dde8;
-  font-size: 0.9rem;
+  background: rgba(255, 107, 91, 0.1);
+  border: 1px solid rgba(255, 107, 91, 0.35);
+  color: #e8eaef;
+  font-size: 0.92rem;
   line-height: 1.45;
 }
-.ads-notice strong { color: #ffd56a; }
+.notice strong,
+.notice-ads strong {
+  color: #f87171;
+}
 .tag-ads {
-  border-color: rgba(245, 166, 35, 0.35) !important;
-  color: #ffd56a !important;
+  border-color: rgba(255, 107, 91, 0.35) !important;
+  color: #f87171 !important;
 }
