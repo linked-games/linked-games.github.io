@@ -3229,3 +3229,21 @@ body[data-theme="light"] select option {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+
+/* Aviso bloqueador de anuncios */
+.ads-notice {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(245, 166, 35, 0.28);
+  background: rgba(245, 166, 35, 0.08);
+  color: #d7dde8;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.ads-notice strong { color: #ffd56a; }
+.tag-ads {
+  border-color: rgba(245, 166, 35, 0.35) !important;
+  color: #ffd56a !important;
+}
