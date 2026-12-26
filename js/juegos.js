@@ -57,25 +57,37 @@
     apply();
   });
 
+  function isFeatured(card) {
+    return !!(card.querySelector('.game-badge.featured') || card.dataset.featured === '1');
+  }
+
   function sortCards() {
-    if (!grid || !sortSel) return;
-    var mode = sortSel.value;
+    if (!grid) return;
+    var mode = sortSel ? sortSel.value : 'added';
     var sorted = cards.slice();
-    if (mode === 'name-asc') {
+    function byFeaturedThen(cmp) {
       sorted.sort(function (a, b) {
+        var fa = isFeatured(a) ? 0 : 1;
+        var fb = isFeatured(b) ? 0 : 1;
+        if (fa !== fb) return fa - fb;
+        return cmp(a, b);
+      });
+    }
+    if (mode === 'name-asc') {
+      byFeaturedThen(function (a, b) {
         return normalize(a.dataset.name).localeCompare(normalize(b.dataset.name));
       });
     } else if (mode === 'name-desc') {
-      sorted.sort(function (a, b) {
+      byFeaturedThen(function (a, b) {
         return normalize(b.dataset.name).localeCompare(normalize(a.dataset.name));
       });
     } else if (mode === 'cat') {
-      sorted.sort(function (a, b) {
+      byFeaturedThen(function (a, b) {
         var c = normalize(a.dataset.cat).localeCompare(normalize(b.dataset.cat));
         return c || normalize(a.dataset.name).localeCompare(normalize(b.dataset.name));
       });
     } else {
-      sorted.sort(function (a, b) {
+      byFeaturedThen(function (a, b) {
         return (parseInt(a.dataset.added || '0', 10)) - (parseInt(b.dataset.added || '0', 10));
       });
     }
@@ -157,11 +169,12 @@
         var a = card.querySelector('a.btn');
         var href = a ? a.getAttribute('href') : '#';
         return '<a class="mini-card" href="' + href + '" data-play="' + id + '">' +
-          '<div class="mini-cover">' + (img ? '<img src="' + img.src + '" alt="">' : '') + '</div><span>' + name + '</span></a>';
+          '<div class="mini-cover">' + (img ? '<img src="' + img.src + '" alt="" loading="lazy" decoding="async">' : '') + '</div><span>' + name + '</span></a>';
       }).join('');
     }
   }
 
   updateFavButtons();
+  sortCards();
   apply();
 })();
