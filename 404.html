@@ -180,9 +180,68 @@
     .lk-404-foot a:hover {
       text-decoration: underline;
     }
+  
+    /* Tema azul completo para 404 */
+    body[data-theme="blue"],
+    body[data-theme="blue"] .lk-404-wrap {
+      background:
+        radial-gradient(70% 55% at 50% 0%, rgba(59, 130, 246, 0.22), transparent 65%),
+        radial-gradient(45% 40% at 85% 90%, rgba(96, 165, 250, 0.12), transparent 60%),
+        #080d18 !important;
+    }
+    body[data-theme="blue"] .lk-404-card {
+      background: linear-gradient(180deg, rgba(17, 25, 43, 0.96) 0%, rgba(9, 14, 26, 0.98) 100%) !important;
+      border-color: rgba(59, 130, 246, 0.45) !important;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 36px rgba(59, 130, 246, 0.14) !important;
+    }
+    body[data-theme="blue"] .lk-404-badge {
+      color: #93c5fd !important;
+      background: rgba(59, 130, 246, 0.16) !important;
+      border-color: rgba(59, 130, 246, 0.42) !important;
+    }
+    body[data-theme="blue"] .lk-404-code span {
+      color: #3b82f6 !important;
+    }
+    body[data-theme="blue"] .lk-404-eyes-box {
+      background: #080d18 !important;
+      border-color: rgba(59, 130, 246, 0.55) !important;
+      box-shadow: 0 0 28px rgba(59, 130, 246, 0.24) !important;
+    }
+    body[data-theme="blue"] .lk-404-eyes polygon:first-of-type {
+      fill: #3b82f6 !important;
+    }
+    body[data-theme="blue"] .lk-404-eyes polygon:last-of-type {
+      fill: #60a5fa !important;
+    }
+    body[data-theme="blue"] .lk-404-btn-primary {
+      color: #ffffff !important;
+      background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%) !important;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35) !important;
+    }
+    body[data-theme="blue"] .lk-404-btn-ghost:hover {
+      border-color: rgba(96, 165, 250, 0.6) !important;
+      color: #93c5fd !important;
+    }
+    body[data-theme="blue"] .lk-404-foot a {
+      color: #60a5fa !important;
+    }
   </style>
+<script>
+    (function () {
+      try {
+        var t = localStorage.getItem('lg-theme');
+        if (t === 'blue') {
+          document.documentElement.setAttribute('data-theme', 'blue');
+          document.addEventListener('DOMContentLoaded', function () {
+            document.body.setAttribute('data-theme', 'blue');
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
+  <script>(function(){try{if(localStorage.getItem("lg-theme")==="blue")document.body.setAttribute("data-theme","blue");}catch(e){}})();</script>
   <div class="lk-404-wrap">
     <div class="lk-404-grid" aria-hidden="true"></div>
     <main class="lk-404-card">
