@@ -249,108 +249,103 @@
   transition: transform 75ms ease-in-out;
 }
 
-/* Modo azul completo (menú, tarjetas, botones, cookies/aviso, reportar y modales) */
+/* =========================================================
+   MODO AZUL COMPLETO (sin depender de clases extra)
+   ========================================================= */
 body[data-theme="blue"],
 body[data-tone="blue"],
 body.theme-blue {
+  --bg: #0b101b;
+  --bg-elev: #11192b;
+  --bg-card: #152036;
+  --sidebar: #080c14;
+  --border: #233354;
   --accent: #3b82f6;
   --accent-hover: #60a5fa;
-  --accent-soft: rgba(59, 130, 246, 0.16);
+  --accent-soft: rgba(59, 130, 246, 0.18);
+  background: var(--bg) !important;
 }
 
-body[data-theme="blue"] .brand-logo.lk-404-logo,
-body[data-tone="blue"] .brand-logo.lk-404-logo,
-body.theme-blue .brand-logo.lk-404-logo {
-  border-color: rgba(59, 130, 246, 0.5) !important;
-  box-shadow: 0 0 18px rgba(59, 130, 246, 0.22) !important;
+body[data-theme="blue"] .sidebar,
+body[data-theme="blue"] .topbar,
+body[data-theme="blue"] .toolbar,
+body[data-theme="blue"] .game-card,
+body[data-theme="blue"] .version-card,
+body[data-theme="blue"] .home-strip,
+body[data-theme="blue"] #recent-history {
+  background-color: var(--bg-card);
+  border-color: var(--border);
 }
 
-body[data-theme="blue"] .brand-logo.lk-404-logo polygon:first-of-type,
-body[data-tone="blue"] .brand-logo.lk-404-logo polygon:first-of-type,
-body.theme-blue .brand-logo.lk-404-logo polygon:first-of-type {
-  fill: #3b82f6;
+body[data-theme="blue"] .sidebar {
+  background: var(--sidebar) !important;
 }
 
-body[data-theme="blue"] .brand-logo.lk-404-logo polygon:last-of-type,
-body[data-tone="blue"] .brand-logo.lk-404-logo polygon:last-of-type,
-body.theme-blue .brand-logo.lk-404-logo polygon:last-of-type {
-  fill: #60a5fa;
+body[data-theme="blue"] .nav a[aria-current="page"] {
+  background: rgba(59, 130, 246, 0.18) !important;
+  color: #60a5fa !important;
 }
 
 body[data-theme="blue"] .btn-primary,
-body[data-tone="blue"] .btn-primary,
-body.theme-blue .btn-primary,
 body[data-theme="blue"] .lg-btn-primary,
-body[data-tone="blue"] .lg-btn-primary,
-body.theme-blue .lg-btn-primary,
 body[data-theme="blue"] .lg-report-btn,
-body[data-tone="blue"] .lg-report-btn,
-body.theme-blue .lg-report-btn,
 body[data-theme="blue"] [data-open-report],
-body[data-tone="blue"] [data-open-report],
-body.theme-blue [data-open-report] {
+body[data-theme="blue"] .cta-banner .btn,
+body[data-theme="blue"] .version-card .btn {
   background: #3b82f6 !important;
-  border-color: rgba(96, 165, 250, 0.65) !important;
+  border-color: #60a5fa !important;
   color: #ffffff !important;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.28) !important;
 }
 
 body[data-theme="blue"] .btn-primary:hover,
-body[data-tone="blue"] .btn-primary:hover,
-body.theme-blue .btn-primary:hover,
 body[data-theme="blue"] .lg-report-btn:hover,
-body[data-tone="blue"] .lg-report-btn:hover,
-body.theme-blue .lg-report-btn:hover {
+body[data-theme="blue"] [data-open-report]:hover {
   background: #60a5fa !important;
 }
 
-body[data-theme="blue"] a[href*="privacidad"],
-body[data-tone="blue"] a[href*="privacidad"],
-body.theme-blue a[href*="privacidad"],
-body[data-theme="blue"] .lg-legal-link,
-body[data-tone="blue"] .lg-legal-link,
-body.theme-blue .lg-legal-link,
-body[data-theme="blue"] .lg-cookies-banner a,
-body[data-tone="blue"] .lg-cookies-banner a,
-body.theme-blue .lg-cookies-banner a,
-body[data-theme="blue"] .lg-modal-card a,
-body[data-tone="blue"] .lg-modal-card a,
-body.theme-blue .lg-modal-card a {
-  color: #60a5fa !important;
-}
-
 body[data-theme="blue"] .lg-cookies-banner,
-body[data-tone="blue"] .lg-cookies-banner,
-body.theme-blue .lg-cookies-banner,
 body[data-theme="blue"] .lg-modal-card,
-body[data-tone="blue"] .lg-modal-card,
-body.theme-blue .lg-modal-card,
+body[data-theme="blue"] .auth-modal-card,
+body[data-theme="blue"] .share-sheet-card,
 body[data-theme="blue"] .version-card.recommended,
-body[data-tone="blue"] .version-card.recommended,
-body.theme-blue .version-card.recommended {
-  border-color: rgba(59, 130, 246, 0.5) !important;
-  box-shadow: 0 12px 32px rgba(59, 130, 246, 0.14) !important;
+body[data-theme="blue"] .feature-card:first-child,
+body[data-theme="blue"] .cta-strip {
+  border-color: rgba(59, 130, 246, 0.55) !important;
+  box-shadow: 0 12px 32px rgba(59, 130, 246, 0.16) !important;
 }
 
+body[data-theme="blue"] .brand-logo.lk-404-logo {
+  border-color: rgba(59, 130, 246, 0.55) !important;
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.25) !important;
+}
+
+body[data-theme="blue"] .brand-logo.lk-404-logo polygon:first-of-type {
+  fill: #3b82f6 !important;
+}
+body[data-theme="blue"] .brand-logo.lk-404-logo polygon:last-of-type {
+  fill: #60a5fa !important;
+}
+
+body[data-theme="blue"] a[href*="privacidad"],
+body[data-theme="blue"] .lg-legal-link,
+body[data-theme="blue"] .lg-cookies-banner a,
+body[data-theme="blue"] .lg-modal-card a,
 body[data-theme="blue"] .version-tag,
-body[data-tone="blue"] .version-tag,
-body.theme-blue .version-tag,
 body[data-theme="blue"] .lg-field label,
-body[data-tone="blue"] .lg-field label,
-body.theme-blue .lg-field label {
-  color: #60a5fa !important;
-}
-
-body[data-theme="blue"] .lg-agree input,
-body[data-tone="blue"] .lg-agree input,
-body.theme-blue .lg-agree input {
-  accent-color: #3b82f6 !important;
-}
-
 body[data-theme="blue"] .sidebar-footer strong,
-body[data-tone="blue"] .sidebar-footer strong,
-body.theme-blue .sidebar-footer strong,
 body[data-theme="blue"] .site-footer strong,
-body[data-tone="blue"] .site-footer strong,
-body.theme-blue .site-footer strong {
+body[data-theme="blue"] .eyebrow {
   color: #60a5fa !important;
+}
+
+body[data-theme="blue"] .profile-btn,
+body[data-theme="blue"] [data-profile-fallback] {
+  background: rgba(59, 130, 246, 0.2) !important;
+  border-color: rgba(96, 165, 250, 0.55) !important;
+  color: #dbeafe !important;
+}
+
+body[data-theme="blue"] .lg-agree input {
+  accent-color: #3b82f6 !important;
 }
