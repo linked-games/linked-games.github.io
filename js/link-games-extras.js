@@ -12,7 +12,7 @@
     '<strong>6. Cookies, almacenamiento local y alcance legal:</strong> Utilizamos cookies técnicas y mecanismos de almacenamiento local (<em>localStorage</em>) estrictamente necesarios para el funcionamiento del sitio (recordar este aviso, favoritos, historial reciente y preferencias de interfaz). Este texto tiene carácter informativo y de descargo general y no constituye asesoramiento jurídico vinculante; su aplicación puede verse modulada por la normativa imperativa del país o territorio desde el que se acceda.'
   ];
 
-  var IG_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>';
+  var IG_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true" style="width:16px;height:16px;flex:0 0 auto"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.5" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.45" fill="currentColor"/></svg>';
   var MAIL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>';
 
   function setOverlayOpen(el, open) {
