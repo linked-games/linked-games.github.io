@@ -187,3 +187,28 @@
   background: rgba(5, 6, 9, 0.86) !important;
   backdrop-filter: blur(6px) !important;
 }
+
+/* Logo LK unificado desde 404 */
+.brand-logo.lk-404-logo {
+  --lx: 0px;
+  --ly: 0px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #0a0b0e;
+  border: 1px solid rgba(245, 166, 35, 0.45);
+  box-shadow: 0 0 18px rgba(245, 166, 35, 0.16);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.brand-logo.lk-404-logo .lk-404-eyes {
+  transform: translate(var(--lx), var(--ly));
+  transition: transform 90ms ease-out;
+}
+.brand-logo.lk-404-logo.is-blink .lk-404-eyes {
+  transform: translate(var(--lx), var(--ly)) scaleY(0.12);
+  transition: transform 75ms ease-in-out;
+}
