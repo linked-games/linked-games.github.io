@@ -184,3 +184,29 @@
   window.addEventListener('load', injectUI);
   setTimeout(injectUI, 300);
 })();
+(function () {
+  function initLkEyes() {
+    var logos = document.querySelectorAll('.brand-logo.lk-404-logo');
+    if (!logos.length) return;
+    window.addEventListener('pointermove', function (e) {
+      logos.forEach(function (box) {
+        var r = box.getBoundingClientRect();
+        var dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 180));
+        var dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / 180));
+        box.style.setProperty('--lx', (dx * 4.5).toFixed(2) + 'px');
+        box.style.setProperty('--ly', (dy * 3).toFixed(2) + 'px');
+      });
+    }, { passive: true });
+    setInterval(function () {
+      logos.forEach(function (box) {
+        box.classList.add('is-blink');
+        setTimeout(function () { box.classList.remove('is-blink'); }, 130);
+      });
+    }, 3800);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLkEyes);
+  } else {
+    initLkEyes();
+  }
+})();
