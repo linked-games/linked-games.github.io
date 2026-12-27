@@ -1,5 +1,5 @@
 (function () {
-  var KEY = 'lg_disclaimer_cookies_accepted_v2';
+  var KEY = 'lg_disclaimer_cookies_accepted_v3';
   var EMAIL = 'linkedgames33@gmail.com';
   var IG_URL = 'https://www.instagram.com/linked_games_oficial/';
 
@@ -18,7 +18,9 @@
   function setOverlayOpen(el, open) {
     if (!el) return;
     el.classList.toggle('is-open', open);
-    el.style.display = open ? 'flex' : 'none';
+    el.style.setProperty('display', open ? 'flex' : 'none', 'important');
+    el.style.setProperty('opacity', open ? '1' : '0', 'important');
+    el.style.setProperty('visibility', open ? 'visible' : 'hidden', 'important');
     document.body.style.overflow = open ? 'hidden' : '';
   }
 
@@ -111,9 +113,30 @@
         '</div>';
       document.body.appendChild(repOverlay);
 
-      document.getElementById('lg-g-close').addEventListener('click', function () {
-        setOverlayOpen(repOverlay, false);
-      });
+      document.addEventListener('click', function (ev) {
+        var igLink = ev.target && ev.target.closest ? ev.target.closest('.lg-ig-btn') : null;
+        if (igLink) {
+          ev.preventDefault();
+          window.open(IG_URL, '_blank', 'noopener,noreferrer');
+          return;
+        }
+        var repBtn = ev.target && ev.target.closest ? ev.target.closest('.lg-report-trigger') : null;
+        if (repBtn) {
+          ev.preventDefault();
+          setOverlayOpen(document.getElementById('lg-rep-overlay'), true);
+          return;
+        }
+        var closeBtn = ev.target && ev.target.closest ? ev.target.closest('#lg-g-close') : null;
+        if (closeBtn) {
+          ev.preventDefault();
+          setOverlayOpen(document.getElementById('lg-rep-overlay'), false);
+          return;
+        }
+        var ov = document.getElementById('lg-rep-overlay');
+        if (ov && ev.target === ov) {
+          setOverlayOpen(ov, false);
+        }
+      }, true);
       function getReport() {
         var name = document.getElementById('lg-g-name').value.trim();
         var type = document.getElementById('lg-g-type').value;
@@ -141,8 +164,9 @@
 
     var accepted = false;
     try { accepted = localStorage.getItem(KEY) === '1'; } catch (e) {}
-    if (!accepted) {
-      setOverlayOpen(document.getElementById('lg-cookie-overlay'), true);
+    var cookieOv = document.getElementById('lg-cookie-overlay');
+    if (!accepted && cookieOv) {
+      setOverlayOpen(cookieOv, true);
     }
   }
 
@@ -151,5 +175,6 @@
   } else {
     injectUI();
   }
-  setTimeout(injectUI, 250);
+  window.addEventListener('load', injectUI);
+  setTimeout(injectUI, 300);
 })();
