@@ -33,15 +33,19 @@
 
   function applyTheme(theme) {
     if (theme === 'light') body.setAttribute('data-theme', 'light');
+    else if (theme === 'blue') body.setAttribute('data-theme', 'blue');
     else body.removeAttribute('data-theme');
     try { localStorage.setItem(KEY_THEME, theme); } catch (e) {}
   }
   try {
-    if (localStorage.getItem(KEY_THEME) === 'light') applyTheme('light');
+    var savedTheme = localStorage.getItem(KEY_THEME);
+    if (savedTheme === 'light' || savedTheme === 'blue') applyTheme(savedTheme);
   } catch (e) {}
   document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      applyTheme(body.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+      var cur = body.getAttribute('data-theme') || 'dark';
+      var next = cur === 'dark' ? 'light' : (cur === 'light' ? 'blue' : 'dark');
+      applyTheme(next);
     });
   });
 
