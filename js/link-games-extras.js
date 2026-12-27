@@ -156,9 +156,15 @@
       document.getElementById('lg-rep-form').addEventListener('submit', function (e) {
         e.preventDefault();
         var r = getReport();
-        window.location.href = 'mailto:' + encodeURIComponent(EMAIL) +
-          '?subject=' + encodeURIComponent(r.subj) +
+        var gmailUrl =
+          'https://mail.google.com/mail/?view=cm&fs=1' +
+          '&to=' + encodeURIComponent(EMAIL) +
+          '&su=' + encodeURIComponent(r.subj) +
           '&body=' + encodeURIComponent(r.body);
+        var win = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+        if (!win) {
+          window.location.href = gmailUrl;
+        }
       });
     }
 
