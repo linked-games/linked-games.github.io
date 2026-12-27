@@ -130,29 +130,33 @@
       flex-wrap: wrap;
       gap: 12px;
       justify-content: center;
+      align-items: stretch;
     }
-    .lk-404-btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 20px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 14px;
-      text-decoration: none;
-      color: #0a0b0e;
-      background: linear-gradient(180deg, #ffbe3d 0%, #f5a623 100%);
-      box-shadow: 0 8px 24px rgba(245, 166, 35, 0.28);
-    }
+    .lk-404-btn-primary,
     .lk-404-btn-ghost {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 18px;
+      min-height: 46px;
+      height: 46px;
+      padding: 0 22px;
       border-radius: 12px;
-      font-weight: 600;
-      font-size: 14px;
+      font-size: 14.5px;
+      line-height: 1;
       text-decoration: none;
+      box-sizing: border-box;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .lk-404-btn-primary {
+      font-weight: 700;
+      color: #0a0b0e;
+      background: linear-gradient(180deg, #ffbe3d 0%, #f5a623 100%);
+      border: 1px solid transparent;
+      box-shadow: 0 8px 24px rgba(245, 166, 35, 0.28);
+    }
+    .lk-404-btn-ghost {
+      font-weight: 600;
       color: #e5e9f2;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -265,7 +269,7 @@
         <button type="button" class="lk-404-btn-ghost lg-report-trigger">Reportar enlace</button>
       </div>
       <div class="lk-404-foot">
-        <span>Instagram: <a href="https://www.instagram.com/linked_games_oficial/" target="_blank" rel="noopener noreferrer">@linked_games_oficial</a></span>
+        <span>Instagram: <a href="https://www.instagram.com/linked_games_oficial/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:2px"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" style="width:14px;height:14px;flex:0 0 auto;vertical-align:-2px;margin-right:5px"><rect x="2.5" y="2.5" width="19" height="19" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.35" fill="currentColor"/></svg>@linked_games_oficial</a></span>
         <span>·</span>
         <span>Soporte: <a href="mailto:linkedgames33@gmail.com">linkedgames33@gmail.com</a></span>
       </div>
