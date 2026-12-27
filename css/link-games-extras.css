@@ -684,3 +684,116 @@ body[data-theme="blue"] .lg-scroll::-webkit-scrollbar-button {
   background: #152036 !important;
   color: #60a5fa !important;
 }
+
+
+/* Solo móviles — identidad Linked Games intacta, escritorio sin tocar */
+@media screen and (max-width: 768px) {
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .topbar {
+    gap: 8px;
+    padding: 8px 12px;
+    flex-wrap: nowrap;
+  }
+
+  .nav,
+  .topbar nav {
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .nav a,
+  .topbar nav a,
+  .btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .search,
+  #game-search,
+  .search-wrap,
+  .search-box {
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  .games-grid,
+  #games-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding-inline: 12px;
+  }
+
+  .game-card {
+    min-width: 0;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .game-cover {
+    aspect-ratio: 16 / 10;
+    height: auto;
+    overflow: hidden;
+  }
+
+  .game-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .game-body {
+    padding: 12px;
+    gap: 6px;
+  }
+
+  .game-body h3 {
+    font-size: 0.94rem;
+    line-height: 1.25;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    overflow-wrap: anywhere;
+  }
+
+  .game-body p {
+    font-size: 0.78rem;
+    line-height: 1.38;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .tag-row {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .game-card .btn,
+  .game-body .btn-block {
+    min-height: 42px;
+    font-size: 0.85rem;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  .games-grid,
+  #games-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
