@@ -134,7 +134,8 @@
         </a>
         <div class="topbar-actions">
             <button type="button" class="profile-btn" data-open-profile data-profile-btn aria-label="Perfil" title="Perfil"><img alt="" hidden /><span data-profile-fallback aria-hidden="true"></span></button>
-
+            <button type="button" class="icon-btn" data-theme-toggle aria-label="Cambiar tono de color" title="Cambiar tono">🌓</button>
+            <button type="button" class="icon-btn" data-open-share aria-label="Copiar enlace" title="Copiar enlace">🔗</button>
           </div>
         <button class="menu-btn" type="button" aria-label="Abrir menú" data-toggle-nav>☰</button>
       </header>
@@ -282,5 +283,41 @@
     </div>
 
     <script src="js/link-games-extras.js" defer></script>
+<div class="share-sheet" id="share-sheet" hidden>
+      <div class="share-sheet-backdrop" data-share-close></div>
+      <div class="share-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="share-title">
+        <div class="share-sheet-handle" aria-hidden="true"></div>
+        <h2 id="share-title">Compartir Link Games</h2>
+        <p class="share-sub">Invita a amigos a jugar en el navegador</p>
+        <div class="share-grid">
+          <a class="share-item" data-share="whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+            <span class="share-ico wa">WA</span><span>WhatsApp</span>
+          </a>
+          <a class="share-item" data-share="telegram" href="#" target="_blank" rel="noopener noreferrer">
+            <span class="share-ico tg">TG</span><span>Telegram</span>
+          </a>
+          <a class="share-item" data-share="x" href="#" target="_blank" rel="noopener noreferrer">
+            <span class="share-ico x">X</span><span>X / Twitter</span>
+          </a>
+          <a class="share-item" data-share="facebook" href="#" target="_blank" rel="noopener noreferrer">
+            <span class="share-ico fb">f</span><span>Facebook</span>
+          </a>
+          <button type="button" class="share-item" data-share="instagram">
+            <span class="share-ico ig">IG</span><span>Instagram</span>
+          </button>
+          <button type="button" class="share-item" data-share="tiktok">
+            <span class="share-ico tt">TT</span><span>TikTok</span>
+          </button>
+          <button type="button" class="share-item" data-share="copy">
+            <span class="share-ico copy">🔗</span><span>Copiar enlace</span>
+          </button>
+          <button type="button" class="share-item" data-share="native">
+            <span class="share-ico more">⋯</span><span>Más opciones</span>
+          </button>
+        </div>
+        <p class="share-hint" id="share-hint" hidden></p>
+        <button type="button" class="btn btn-ghost share-close" data-share-close>Cerrar</button>
+      </div>
+    </div>
 </body>
 </html>
