@@ -163,3 +163,27 @@
   color: #f5a623;
   font-weight: 600;
 }
+
+.topbar, .topbar-actions {
+  position: relative;
+  z-index: 200;
+}
+.lg-ig-btn, .lg-report-trigger {
+  position: relative;
+  z-index: 205;
+  pointer-events: auto !important;
+}
+.lg-overlay {
+  z-index: 999999 !important;
+}
+
+.lg-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 16px !important;
+  background: rgba(5, 6, 9, 0.86) !important;
+  backdrop-filter: blur(6px) !important;
+}
