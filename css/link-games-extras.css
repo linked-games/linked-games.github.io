@@ -279,3 +279,18 @@
   background: var(--accent-soft);
   color: var(--accent);
 }
+
+/* Movimiento fluido sin tirones en logo LK */
+.brand-logo.lk-404-logo .lk-eyes-group,
+.lk-404-eyes-box .lk-404-eyes {
+  transition: none !important;
+  will-change: transform;
+}
+.brand-logo.lk-404-logo.is-blink .lk-eyes-group {
+  transform: translate(var(--lx), var(--ly)) scaleY(0.12);
+  transition: transform 75ms ease-in-out !important;
+}
+.lk-404-eyes-box.is-blink .lk-404-eyes {
+  transform: translate(var(--lx), var(--ly)) scaleY(0.12);
+  transition: transform 75ms ease-in-out !important;
+}
