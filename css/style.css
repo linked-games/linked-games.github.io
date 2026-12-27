@@ -1338,28 +1338,6 @@ body {
   border: 1px solid var(--border);
 }
 
-body[data-theme="light"] {
-  --bg: #f3f4f7;
-  --bg-elev: #ffffff;
-  --bg-card: #ffffff;
-  --sidebar: #ffffff;
-  --text: #12141a;
-  --text-muted: #5c6370;
-  --border: #e4e7ee;
-  background: var(--bg);
-}
-
-body[data-theme="light"] .toolbar,
-body[data-theme="light"] #recent-history,
-body[data-theme="light"] .home-strip {
-  background: #fff;
-}
-
-body[data-theme="light"] .game-card {
-  background: #fff;
-  box-shadow: 0 6px 18px rgba(20, 24, 40, 0.06);
-}
-
 @media (max-width: 860px) {
   .content {
     padding: 20px 14px 48px;
@@ -2526,41 +2504,6 @@ section.home-strip .mini-card span {
   }
 }
 
-/* —— Tema suave (no blanco) —— */
-body[data-theme="light"] {
-  --bg: #1a1c24;
-  --bg-elev: #22252f;
-  --bg-card: #262a36;
-  --sidebar: #16181f;
-  --text: #eef0f5;
-  --text-muted: #a0a6b5;
-  --border: rgba(255, 255, 255, 0.1);
-  --accent: #ffc857;
-  --accent-hover: #ffd67a;
-  --accent-soft: rgba(255, 200, 87, 0.14);
-  background:
-    radial-gradient(900px 500px at 90% -10%, rgba(255, 200, 87, 0.1), transparent 50%),
-    var(--bg) !important;
-  color: var(--text);
-}
-body[data-theme="light"] .sidebar {
-  background: var(--sidebar);
-  border-color: var(--border);
-}
-body[data-theme="light"] .hero,
-body[data-theme="light"] .game-card,
-body[data-theme="light"] .feature,
-body[data-theme="light"] .toolbar,
-body[data-theme="light"] .home-strip {
-  background: var(--bg-card);
-  border-color: var(--border);
-}
-body[data-theme="light"] .chip[aria-pressed="true"],
-body[data-theme="light"] .btn-primary {
-  background: linear-gradient(180deg, #ffd67a, #ffc857);
-  color: #1a1208;
-}
-
 /* —— Login reinventado —— */
 .auth-modal {
   position: fixed;
@@ -2882,60 +2825,6 @@ body[data-theme="light"] .btn-primary {
   color: #b8bfce !important;
 }
 
-/* —— Modo diurno = azul oscuro (nada de blanco) —— */
-body[data-theme="light"],
-html[data-theme="light"] body,
-body.theme-light {
-  --bg: #0c1220;
-  --bg-elev: #121a2b;
-  --bg-card: #152036;
-  --sidebar: #0a101c;
-  --text: #e8eef8;
-  --text-muted: #8fa0bc;
-  --border: rgba(120, 160, 220, 0.14);
-  --accent: #5b9cff;
-  --accent-hover: #7eb0ff;
-  --accent-soft: rgba(91, 156, 255, 0.16);
-  background:
-    radial-gradient(1000px 520px at 85% -15%, rgba(70, 120, 220, 0.22), transparent 55%),
-    radial-gradient(700px 400px at 0% 100%, rgba(40, 80, 160, 0.12), transparent 50%),
-    var(--bg) !important;
-  color: var(--text) !important;
-}
-body[data-theme="light"] .sidebar,
-body.theme-light .sidebar {
-  background: var(--sidebar) !important;
-  border-color: var(--border) !important;
-}
-body[data-theme="light"] .hero,
-body[data-theme="light"] .game-card,
-body[data-theme="light"] .feature,
-body[data-theme="light"] .toolbar,
-body[data-theme="light"] .home-strip,
-body[data-theme="light"] .auth-modal-card,
-body[data-theme="light"] .lg-auth {
-  background: var(--bg-card) !important;
-  border-color: var(--border) !important;
-}
-body[data-theme="light"] .btn-primary,
-body[data-theme="light"] .lg-auth-cta,
-body[data-theme="light"] .lg-auth-switch-btn.is-active,
-body[data-theme="light"] .chip[aria-pressed="true"] {
-  background: linear-gradient(180deg, #7eb0ff, #5b9cff) !important;
-  color: #0a101c !important;
-  box-shadow: 0 8px 24px rgba(91, 156, 255, 0.3) !important;
-}
-body[data-theme="light"] .brand-logo .logo-body,
-body[data-theme="light"] .logo-face .logo-body {
-  fill: #5b9cff;
-}
-body[data-theme="light"] .logo-face .eye-lid {
-  fill: #a8c9ff;
-}
-body[data-theme="light"] a,
-body[data-theme="light"] .accent {
-  color: #7eb0ff;
-}
 
 /* —— Login v5: más claro y legible —— */
 .lg-auth {
@@ -3015,13 +2904,6 @@ button.chip[aria-pressed="true"],
   border-color: rgba(245, 166, 35, 0.45) !important;
   color: #ffd56a !important;
 }
-body[data-theme="light"] .chip[aria-pressed="true"],
-body[data-theme="light"] button.chip[aria-pressed="true"] {
-  background: rgba(91, 156, 255, 0.2) !important;
-  border-color: rgba(91, 156, 255, 0.5) !important;
-  color: #a8c9ff !important;
-}
-
 /* Badges sobre portada del juego */
 .game-badge,
 em.game-badge {
@@ -3155,30 +3037,6 @@ button.chip[aria-pressed="true"] {
   color: #ffd56a !important;
 }
 
-/* Modo alternativo: azul oscuro (sin blanco) */
-body[data-theme="light"] {
-  --bg: #0c1220;
-  --bg-elev: #121a2b;
-  --bg-card: #152036;
-  --sidebar: #0a101c;
-  --text: #e8eef8;
-  --text-muted: #8fa0bc;
-  --border: rgba(120, 160, 220, 0.14);
-  background:
-    radial-gradient(1000px 520px at 85% -15%, rgba(70, 120, 220, 0.2), transparent 55%),
-    var(--bg) !important;
-}
-body[data-theme="light"] select,
-body[data-theme="light"] .toolbar select {
-  background-color: #152036 !important;
-  color: #e8eef8 !important;
-}
-body[data-theme="light"] select option {
-  background-color: #152036 !important;
-  color: #e8eef8 !important;
-}
-
-
 /* Fix Vistos recientemente: tarjetas y portadas uniformes */
 #recent-list .mini-card,
 .strip-row .mini-card,
@@ -3253,4 +3111,158 @@ body[data-theme="light"] select option {
 .tag-ads {
   border-color: rgba(255, 107, 91, 0.35) !important;
   color: #f87171 !important;
+}
+
+
+/* Tema Azul real (variables base) */
+
+
+/* ==========================================================================
+   3 TEMAS LIMPIOS Y EXCLUYENTES: dark (por defecto), light, blue
+   ========================================================================== */
+
+/* 1. OSCURO (por defecto) */
+body:not([data-theme="light"]):not([data-theme="blue"]) {
+  --bg: #0e0f13;
+  --bg-elev: #15171d;
+  --bg-card: #1a1d24;
+  --sidebar: #0a0b0e;
+  --border: #262a33;
+  --text: #ececf1;
+  --text-muted: #9a9fad;
+  --accent: #f5a623;
+  --accent-hover: #ffb942;
+  --accent-soft: rgba(245, 166, 35, 0.14);
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+/* 2. CLARO (blanco real, sin azul oscuro) */
+body[data-theme="light"] {
+  --bg: #f3f4f7;
+  --bg-elev: #ffffff;
+  --bg-card: #ffffff;
+  --sidebar: #ffffff;
+  --border: #dde2ec;
+  --text: #12141a;
+  --text-muted: #5c6370;
+  --accent: #d97706;
+  --accent-hover: #b45309;
+  --accent-soft: rgba(217, 119, 6, 0.14);
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+body[data-theme="light"] .sidebar {
+  background: #ffffff !important;
+  border-right-color: #dde2ec !important;
+}
+
+body[data-theme="light"] .topbar,
+body[data-theme="light"] .toolbar,
+body[data-theme="light"] .game-card,
+body[data-theme="light"] .version-card,
+body[data-theme="light"] .home-strip,
+body[data-theme="light"] #recent-history,
+body[data-theme="light"] .lg-box,
+body[data-theme="light"] .lg-modal-card,
+body[data-theme="light"] .auth-modal-card,
+body[data-theme="light"] .share-sheet-card {
+  background: #ffffff !important;
+  border-color: #dde2ec !important;
+  color: #12141a !important;
+}
+
+body[data-theme="light"] .nav a[aria-current="page"] {
+  background: rgba(217, 119, 6, 0.14) !important;
+  color: #b45309 !important;
+}
+
+/* 3. AZUL (azul real completo, sin ámbar residual) */
+body[data-theme="blue"] {
+  --bg: #0b101b;
+  --bg-elev: #11192b;
+  --bg-card: #152036;
+  --sidebar: #080c14;
+  --border: #233354;
+  --text: #eef4ff;
+  --text-muted: #9db0cf;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.18);
+  background:
+    radial-gradient(1000px 520px at 85% -15%, rgba(59, 130, 246, 0.22), transparent 55%),
+    var(--bg) !important;
+  color: var(--text) !important;
+}
+
+body[data-theme="blue"] .sidebar {
+  background: #080c14 !important;
+  border-right-color: #233354 !important;
+}
+
+body[data-theme="blue"] .topbar,
+body[data-theme="blue"] .toolbar,
+body[data-theme="blue"] .game-card,
+body[data-theme="blue"] .version-card,
+body[data-theme="blue"] .home-strip,
+body[data-theme="blue"] #recent-history,
+body[data-theme="blue"] .lg-box,
+body[data-theme="blue"] .lg-modal-card,
+body[data-theme="blue"] .auth-modal-card,
+body[data-theme="blue"] .share-sheet-card {
+  background: #11192b !important;
+  border-color: rgba(59, 130, 246, 0.45) !important;
+  color: #eef4ff !important;
+}
+
+body[data-theme="blue"] .nav a[aria-current="page"] {
+  background: rgba(59, 130, 246, 0.2) !important;
+  color: #60a5fa !important;
+}
+
+body[data-theme="blue"] .btn,
+body[data-theme="blue"] .btn-primary,
+body[data-theme="blue"] .lg-btn-amber,
+body[data-theme="blue"] button.lg-btn-amber,
+body[data-theme="blue"] a.lg-btn-amber,
+body[data-theme="blue"] [data-open-report],
+body[data-theme="blue"] .lg-report-btn,
+body[data-theme="blue"] .cta-banner .btn,
+body[data-theme="blue"] .version-card .btn {
+  background: #3b82f6 !important;
+  border-color: #60a5fa !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.28) !important;
+}
+
+body[data-theme="blue"] #lg-landing-bottom .lg-eyebrow,
+body[data-theme="blue"] .lg-eyebrow,
+body[data-theme="blue"] .eyebrow,
+body[data-theme="blue"] .version-tag,
+body[data-theme="blue"] .lg-field label,
+body[data-theme="blue"] .sidebar-footer strong,
+body[data-theme="blue"] .site-footer strong,
+body[data-theme="blue"] .lg-terms a,
+body[data-theme="blue"] .lg-btn-text,
+body[data-theme="blue"] .lg-sub,
+body[data-theme="blue"] .site-footer a,
+body[data-theme="blue"] .sidebar-footer a,
+body[data-theme="blue"] a[href*="privacidad"] {
+  color: #60a5fa !important;
+}
+
+body[data-theme="blue"] #lg-landing-bottom .lg-eyebrow::before {
+  background: #3b82f6 !important;
+}
+
+body[data-theme="blue"] .brand-logo.lk-404-logo {
+  border-color: rgba(59, 130, 246, 0.6) !important;
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.28) !important;
+}
+body[data-theme="blue"] .brand-logo.lk-404-logo polygon:first-of-type {
+  fill: #3b82f6 !important;
+}
+body[data-theme="blue"] .brand-logo.lk-404-logo polygon:last-of-type {
+  fill: #60a5fa !important;
 }

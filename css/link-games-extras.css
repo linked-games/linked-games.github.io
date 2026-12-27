@@ -349,3 +349,338 @@ body[data-theme="blue"] [data-profile-fallback] {
 body[data-theme="blue"] .lg-agree input {
   accent-color: #3b82f6 !important;
 }
+
+
+/* Forzado total de Modo Azul sobre estilos inline y reglas tardías */
+body[data-theme="blue"] #lg-landing-bottom .lg-eyebrow,
+body[data-theme="blue"] .lg-eyebrow,
+body[data-theme="blue"] .eyebrow,
+body[data-theme="blue"] .version-tag,
+body[data-theme="blue"] .lg-field label,
+body[data-theme="blue"] .sidebar-footer strong,
+body[data-theme="blue"] .site-footer strong,
+body[data-theme="blue"] .lg-terms a,
+body[data-theme="blue"] .lg-btn-text,
+body[data-theme="blue"] .lg-sub,
+body[data-theme="blue"] .site-footer a,
+body[data-theme="blue"] .sidebar-footer a,
+body[data-theme="blue"] a[href*="privacidad"] {
+  color: #60a5fa !important;
+}
+
+body[data-theme="blue"] #lg-landing-bottom .lg-eyebrow::before {
+  background: #3b82f6 !important;
+}
+
+body[data-theme="blue"] .btn,
+body[data-theme="blue"] .btn-primary,
+body[data-theme="blue"] .lg-btn-amber,
+body[data-theme="blue"] button.lg-btn-amber,
+body[data-theme="blue"] a.lg-btn-amber,
+body[data-theme="blue"] [data-open-report],
+body[data-theme="blue"] .lg-report-btn,
+body[data-theme="blue"] .cta-banner .btn,
+body[data-theme="blue"] .version-card .btn {
+  background: #3b82f6 !important;
+  border-color: #60a5fa !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.28) !important;
+}
+
+body[data-theme="blue"] .btn:hover,
+body[data-theme="blue"] .btn-primary:hover,
+body[data-theme="blue"] .lg-btn-amber:hover,
+body[data-theme="blue"] [data-open-report]:hover {
+  background: #60a5fa !important;
+}
+
+body[data-theme="blue"] .lg-box,
+body[data-theme="blue"] .lg-modal-card,
+body[data-theme="blue"] .auth-modal-card,
+body[data-theme="blue"] .share-sheet-card,
+body[data-theme="blue"] .version-card.recommended,
+body[data-theme="blue"] .feature-card:first-child,
+body[data-theme="blue"] .cta-strip,
+body[data-theme="blue"] .stat-card,
+body[data-theme="blue"] .credits-card {
+  background: #11192b !important;
+  border-color: rgba(59, 130, 246, 0.55) !important;
+  box-shadow: 0 12px 32px rgba(59, 130, 246, 0.16) !important;
+}
+
+body[data-theme="blue"] .sidebar {
+  background: #080c14 !important;
+  border-right-color: #233354 !important;
+}
+
+body[data-theme="blue"] .nav a[aria-current="page"] {
+  background: rgba(59, 130, 246, 0.2) !important;
+  color: #60a5fa !important;
+}
+
+body[data-theme="blue"] .brand-logo.lk-404-logo {
+  border-color: rgba(59, 130, 246, 0.6) !important;
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.28) !important;
+}
+body[data-theme="blue"] .brand-logo.lk-404-logo polygon:first-of-type {
+  fill: #3b82f6 !important;
+}
+body[data-theme="blue"] .brand-logo.lk-404-logo polygon:last-of-type {
+  fill: #60a5fa !important;
+}
+
+
+/* ==========================================================================
+   CIERRE TOTAL MODO AZUL (stats, tarjetas, CTA, créditos, reportar, enlaces)
+   ========================================================================== */
+body[data-theme="blue"] .stat-value,
+body[data-theme="blue"] .stats strong,
+body[data-theme="blue"] .hero-stats strong,
+body[data-theme="blue"] .hero-stats .num,
+body[data-theme="blue"] .stat-num,
+body[data-theme="blue"] [class*="stat"] strong,
+body[data-theme="blue"] [class*="stat"] .value,
+body[data-theme="blue"] #lg-landing-bottom .lg-eyebrow,
+body[data-theme="blue"] #lg-landing-bottom .lg-card-icon,
+body[data-theme="blue"] #lg-landing-bottom .lg-icon,
+body[data-theme="blue"] #lg-landing-bottom .lg-avatar,
+body[data-theme="blue"] #lg-landing-bottom strong,
+body[data-theme="blue"] #lg-landing-bottom a,
+body[data-theme="blue"] .credits-avatar,
+body[data-theme="blue"] .credit-avatar,
+body[data-theme="blue"] .avatar-circle,
+body[data-theme="blue"] .cta-card strong,
+body[data-theme="blue"] .cta-banner strong,
+body[data-theme="blue"] .site-footer a,
+body[data-theme="blue"] .sidebar-footer a,
+body[data-theme="blue"] .sidebar-footer strong,
+body[data-theme="blue"] .topbar-actions a,
+body[data-theme="blue"] .topbar-actions button[data-open-report],
+body[data-theme="blue"] [data-report],
+body[data-theme="blue"] [data-open-report],
+body[data-theme="blue"] .report-btn,
+body[data-theme="blue"] .btn-report {
+  color: #60a5fa !important;
+}
+
+body[data-theme="blue"] #lg-landing-bottom .lg-card,
+body[data-theme="blue"] #lg-landing-bottom .lg-feature,
+body[data-theme="blue"] #lg-landing-bottom .lg-cta,
+body[data-theme="blue"] #lg-landing-bottom .lg-credits,
+body[data-theme="blue"] .feature-card,
+body[data-theme="blue"] .cta-card,
+body[data-theme="blue"] .credits-card,
+body[data-theme="blue"] .cta-banner {
+  background: #11192b !important;
+  border-color: rgba(59, 130, 246, 0.35) !important;
+}
+
+body[data-theme="blue"] #lg-landing-bottom .lg-card:first-child,
+body[data-theme="blue"] #lg-landing-bottom .lg-feature:first-child,
+body[data-theme="blue"] .feature-card.is-featured,
+body[data-theme="blue"] .feature-card.featured {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.35) !important;
+}
+
+body[data-theme="blue"] #lg-landing-bottom .lg-cta,
+body[data-theme="blue"] .cta-banner,
+body[data-theme="blue"] .cta-card {
+  border-left: 4px solid #3b82f6 !important;
+}
+
+body[data-theme="blue"] #lg-landing-bottom .lg-btn,
+body[data-theme="blue"] #lg-landing-bottom .btn,
+body[data-theme="blue"] #lg-landing-bottom a.btn,
+body[data-theme="blue"] #lg-landing-bottom button,
+body[data-theme="blue"] .cta-banner .btn,
+body[data-theme="blue"] .cta-card .btn,
+body[data-theme="blue"] .credits-avatar,
+body[data-theme="blue"] .credit-avatar,
+body[data-theme="blue"] #lg-landing-bottom .lg-avatar {
+  background: #3b82f6 !important;
+  border-color: #60a5fa !important;
+  color: #ffffff !important;
+}
+
+body[data-theme="blue"] #lg-landing-bottom .lg-icon,
+body[data-theme="blue"] #lg-landing-bottom .lg-card-icon,
+body[data-theme="blue"] .feature-icon {
+  background: rgba(59, 130, 246, 0.16) !important;
+  border-color: rgba(59, 130, 246, 0.45) !important;
+  color: #60a5fa !important;
+}
+
+/* Botón Reportar y enlaces de cabecera en azul */
+body[data-theme="blue"] .topbar-actions .btn,
+body[data-theme="blue"] .topbar-actions a,
+body[data-theme="blue"] .topbar-actions button {
+  border-color: rgba(59, 130, 246, 0.45) !important;
+}
+body[data-theme="blue"] .topbar-actions [data-open-report],
+body[data-theme="blue"] .topbar-actions [href*="report"],
+body[data-theme="blue"] .topbar-actions [href*="mail"],
+body[data-theme="blue"] .topbar-actions [href*="gmail"] {
+  color: #60a5fa !important;
+}
+body[data-theme="blue"] .topbar-actions [data-open-report] svg,
+body[data-theme="blue"] .topbar-actions a svg {
+  stroke: #60a5fa !important;
+}
+
+/* SVG / iconos ámbar dentro de #lg-landing-bottom y tarjetas */
+body[data-theme="blue"] #lg-landing-bottom svg [stroke="#f5a623"],
+body[data-theme="blue"] #lg-landing-bottom svg [stroke="#fbbf24"],
+body[data-theme="blue"] #lg-landing-bottom svg [stroke="#f59f00"] {
+  stroke: #60a5fa !important;
+}
+body[data-theme="blue"] #lg-landing-bottom svg [fill="#f5a623"],
+body[data-theme="blue"] #lg-landing-bottom svg [fill="#fbbf24"],
+body[data-theme="blue"] #lg-landing-bottom svg [fill="#f59f00"] {
+  fill: #60a5fa !important;
+}
+
+/* ==========================================================================
+   FIX V2: .lg-cta-btn, icono Reportar, y modal Cookies y Aviso Legal
+   ========================================================================== */
+
+/* 1. Botón "Explorar catálogo ->" (.lg-cta-btn) */
+body[data-theme="blue"] .lg-cta-btn,
+body[data-theme="blue"] a.lg-cta-btn,
+body[data-theme="blue"] #lg-landing-bottom .lg-cta-btn {
+  background: #3b82f6 !important;
+  border-color: #60a5fa !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35) !important;
+}
+body[data-theme="blue"] .lg-cta-btn:hover,
+body[data-theme="blue"] a.lg-cta-btn:hover {
+  background: #60a5fa !important;
+  color: #0b101b !important;
+}
+
+/* 2. Botón Reportar (borde + icono SVG + texto) */
+body[data-theme="blue"] a[href*="gmail.com"],
+body[data-theme="blue"] a[href*="mailto:"],
+body[data-theme="blue"] .topbar-actions a[href*="gmail"],
+body[data-theme="blue"] .topbar-actions a[href*="mail"],
+body[data-theme="blue"] .topbar-actions button[data-open-report],
+body[data-theme="blue"] .topbar-actions .report-btn {
+  border-color: rgba(59, 130, 246, 0.55) !important;
+  color: #60a5fa !important;
+}
+body[data-theme="blue"] a[href*="gmail.com"] svg,
+body[data-theme="blue"] a[href*="mailto:"] svg,
+body[data-theme="blue"] .topbar-actions a svg,
+body[data-theme="blue"] .topbar-actions button svg {
+  stroke: #60a5fa !important;
+  color: #60a5fa !important;
+}
+body[data-theme="blue"] a[href*="gmail.com"] svg [stroke],
+body[data-theme="blue"] .topbar-actions a svg [stroke],
+body[data-theme="blue"] .topbar-actions button svg [stroke] {
+  stroke: #60a5fa !important;
+}
+
+/* 3. Modal Cookies y Aviso Legal (título, subtítulos numerados, borde y scrollbar) */
+body[data-theme="blue"] .lg-box h1,
+body[data-theme="blue"] .lg-box h2,
+body[data-theme="blue"] .lg-box h3,
+body[data-theme="blue"] .lg-title,
+body[data-theme="blue"] .lg-modal h2,
+body[data-theme="blue"] .lg-modal h3,
+body[data-theme="blue"] .lg-box strong,
+body[data-theme="blue"] .lg-scroll strong,
+body[data-theme="blue"] .lg-terms strong {
+  color: #60a5fa !important;
+}
+body[data-theme="blue"] .lg-box,
+body[data-theme="blue"] .lg-modal,
+body[data-theme="blue"] .lg-scroll {
+  border-color: rgba(59, 130, 246, 0.45) !important;
+  scrollbar-color: rgba(59, 130, 246, 0.65) transparent !important;
+}
+body[data-theme="blue"] .lg-scroll::-webkit-scrollbar-thumb,
+body[data-theme="blue"] *::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.65) !important;
+}
+
+/* ==========================================================================
+   FIX V3: Scrollbar de cookies + .lg-ig-btn y .lg-report-trigger en modo azul
+   ========================================================================== */
+body[data-theme="blue"] .lg-scroll,
+body[data-theme="blue"] .lg-scroll * {
+  scrollbar-color: #3b82f6 rgba(15, 23, 42, 0.7) !important;
+  scrollbar-width: thin !important;
+}
+body[data-theme="blue"] .lg-scroll::-webkit-scrollbar,
+body[data-theme="blue"] *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+body[data-theme="blue"] .lg-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.65) !important;
+  border-radius: 999px;
+}
+body[data-theme="blue"] .lg-scroll::-webkit-scrollbar-thumb,
+body[data-theme="blue"] .lg-scroll::-webkit-scrollbar-thumb:hover,
+body[data-theme="blue"] *::-webkit-scrollbar-thumb {
+  background: #3b82f6 !important;
+  border-radius: 999px;
+}
+
+body[data-theme="blue"] .lg-ig-btn,
+body[data-theme="blue"] .lg-report-trigger,
+body[data-theme="blue"] a.lg-ig-btn,
+body[data-theme="blue"] button.lg-report-trigger {
+  border-color: rgba(59, 130, 246, 0.6) !important;
+  color: #60a5fa !important;
+}
+
+body[data-theme="blue"] .lg-ig-btn svg,
+body[data-theme="blue"] .lg-report-trigger svg,
+body[data-theme="blue"] .lg-ig-btn svg [stroke],
+body[data-theme="blue"] .lg-report-trigger svg [stroke] {
+  stroke: #60a5fa !important;
+  color: #60a5fa !important;
+}
+
+body[data-theme="blue"] .lg-ig-btn svg [fill]:not([fill="none"]),
+body[data-theme="blue"] .lg-report-trigger svg [fill]:not([fill="none"]) {
+  fill: #60a5fa !important;
+}
+
+/* ==========================================================================
+   FIX V4: Barra de rolagem / indicador do aviso de cookies em azul
+   ========================================================================== */
+body[data-theme="blue"] .lg-overlay,
+body[data-theme="blue"] .lg-box,
+body[data-theme="blue"] .lg-scroll {
+  scrollbar-color: #3b82f6 #0f172a !important;
+  scrollbar-width: auto !important;
+}
+
+body[data-theme="blue"] .lg-scroll::-webkit-scrollbar {
+  width: 10px !important;
+  height: 10px !important;
+  display: block !important;
+}
+
+body[data-theme="blue"] .lg-scroll::-webkit-scrollbar-track {
+  background: #0f172a !important;
+  border-radius: 999px !important;
+}
+
+body[data-theme="blue"] .lg-scroll::-webkit-scrollbar-thumb,
+body[data-theme="blue"] .lg-scroll::-webkit-scrollbar-thumb:hover,
+body[data-theme="blue"] .lg-scroll::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #60a5fa, #3b82f6) !important;
+  border: 2px solid #0f172a !important;
+  border-radius: 999px !important;
+  min-height: 36px !important;
+}
+
+body[data-theme="blue"] .lg-scroll::-webkit-scrollbar-button {
+  background: #152036 !important;
+  color: #60a5fa !important;
+}
