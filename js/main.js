@@ -32,21 +32,40 @@
   if (year) year.textContent = new Date().getFullYear();
 
   function applyTheme(theme) {
-    if (theme === 'light') body.setAttribute('data-theme', 'light');
-    else if (theme === 'blue') body.setAttribute('data-theme', 'blue');
-    else body.removeAttribute('data-theme');
+    if (theme === 'light') {
+      body.setAttribute('data-theme', 'light');
+    } else if (theme === 'blue') {
+      body.setAttribute('data-theme', 'blue');
+    } else {
+      body.removeAttribute('data-theme');
+      theme = 'dark';
+    }
     try { localStorage.setItem(KEY_THEME, theme); } catch (e) {}
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+      btn.setAttribute('data-active-theme', theme);
+      btn.title = theme === 'dark' ? 'Tema: Oscuro (clic: Claro)' : (theme === 'light' ? 'Tema: Claro (clic: Azul)' : 'Tema: Azul (clic: Oscuro)');
+    });
   }
   try {
     var savedTheme = localStorage.getItem(KEY_THEME);
-    if (savedTheme === 'light' || savedTheme === 'blue') applyTheme(savedTheme);
-  } catch (e) {}
+    if (savedTheme === 'light' || savedTheme === 'blue' || savedTheme === 'dark') {
+      applyTheme(savedTheme);
+    } else {
+      applyTheme('dark');
+    }
+  } catch (e) {
+    applyTheme('dark');
+  }
   document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
+    if (btn.dataset.themeBound) return;
+    btn.dataset.themeBound = '1';
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
       var cur = body.getAttribute('data-theme') || 'dark';
       var next = cur === 'dark' ? 'light' : (cur === 'light' ? 'blue' : 'dark');
       applyTheme(next);
-    });
+    }, true);
   });
 
   // —— Share sheet (estilo plataformas de streaming) ——
